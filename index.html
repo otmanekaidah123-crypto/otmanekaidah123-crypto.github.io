@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ARKO · Architecte d’intérieur</title>
+<meta name="description" content="ARKO, Otmane Kaidah, architecte d’intérieur : conception et aménagement intérieur, plans 2D, rendus 3D, dossiers de déclaration préalable et plans techniques.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0E120F">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARKO">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="ARKO · Architecte d’intérieur">
+<meta property="og:description" content="ARKO, Otmane Kaidah, architecte d’intérieur : conception et aménagement intérieur, plans 2D, rendus 3D, dossiers de déclaration préalable et plans techniques.">
+<meta property="og:image" content="https://otmanekaidah123-crypto.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ARKO, Otmane Kaidah, architecte d’intérieur">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://otmanekaidah123-crypto.github.io/">
+<meta property="og:url" content="https://otmanekaidah123-crypto.github.io/">
+<link rel="alternate" hreflang="fr" href="https://otmanekaidah123-crypto.github.io/">
+<link rel="alternate" hreflang="en" href="https://otmanekaidah123-crypto.github.io/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://otmanekaidah123-crypto.github.io/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "ARKO", "alternateName": "ARKO – Otmane Kaidah, architecte d’intérieur", "description": "ARKO, Otmane Kaidah, architecte d’intérieur : conception et aménagement intérieur, plans 2D, rendus 3D, dossiers de déclaration préalable et plans techniques.", "telephone": "+33781998491", "image": "https://otmanekaidah123-crypto.github.io/og-image.jpg", "logo": "https://otmanekaidah123-crypto.github.io/icon-512.png", "founder": {"@type": "Person", "name": "Otmane Kaidah", "jobTitle": "Architecte d’intérieur"}, "knowsAbout": ["Architecture d’intérieur", "Aménagement intérieur", "Plans 2D", "Rendus 3D", "Déclaration préalable de travaux", "Plans techniques"], "url": "https://otmanekaidah123-crypto.github.io/"}</script>
+<style>
+/* Layout: one dark screen. Brand top-left, live readout top-right, actions bottom-centre, bust in the middle. */
+@font-face{font-family:"Lexend";src:url("vendor/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#0E120F;          /* deep olive night */
+  --olive:#2F3B32;       /* logo OLIVE */
+  --gold:#C8A867;        /* antique gold, warm partner to SAND and TERRA */
+  --gold-dim:#7E6A40;
+  --cream:#F3EEE6;       /* logo CREAM */
+  --stone:#8B8378;       /* logo STONE */
+  --terra:#A85E43;       /* logo TERRA */
+  --ui:"Lexend","Century Gothic","Avenir Next",system-ui,sans-serif;
+}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--cream);font-family:var(--ui)}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+
+/* preloader */
+#loader{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .25s ease;z-index:5}
+#loader.done{opacity:0}
+.ring{position:relative;width:112px;height:112px;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;overflow:visible}
+#pct{font:300 13px/1 var(--ui);color:var(--gold);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+
+/* overlay chrome, fades in after the intro */
+.chrome{opacity:0;transition:opacity 1s ease .1s}
+body.ready .chrome{opacity:1}
+.brand{position:fixed;top:calc(env(safe-area-inset-top,0px) + clamp(30px,3.8vh,40px));left:calc(env(safe-area-inset-left,0px) + clamp(36px,3.2vw,48px));
+  display:flex;align-items:center;gap:14px;color:var(--gold);text-decoration:none}
+.brand .mark{height:44px;width:auto;display:block}
+.brand .txt{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.brand .word{height:11px;width:auto;display:block;fill:var(--cream)}
+.brand .tag{font:300 9px/1 var(--ui);letter-spacing:.42em;text-transform:uppercase;color:var(--stone)}
+.lang{position:fixed;z-index:6;top:calc(env(safe-area-inset-top,0px) + clamp(28px,3.6vh,38px));right:calc(env(safe-area-inset-right,0px) + clamp(36px,3.2vw,48px));
+  display:inline-flex;border:1px solid rgba(200,168,103,.38);background:rgba(14,18,15,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lang button{font:400 10px/1 var(--ui);letter-spacing:.2em;color:var(--stone);background:none;border:0;padding:10px 12px 10px 14px;cursor:pointer}
+.lang button[aria-pressed="true"]{color:#15120B;background:var(--gold)}
+.lang button:not([aria-pressed="true"]):hover{color:var(--cream)}
+.lang button:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.readout{position:fixed;top:calc(env(safe-area-inset-top,0px) + clamp(28px,3.6vh,38px) + 52px);right:calc(env(safe-area-inset-right,0px) + clamp(36px,3.2vw,48px));
+  display:flex;gap:18px;font:300 10px/1 var(--ui);letter-spacing:.24em;color:var(--stone);font-variant-numeric:tabular-nums}
+.readout b{font-weight:400;color:var(--gold)}
+.corners i{position:fixed;width:22px;height:22px;border:0 solid var(--gold-dim);pointer-events:none}
+.corners i:nth-child(1){top:12px;left:12px;border-top-width:1px;border-left-width:1px}
+.corners i:nth-child(2){top:12px;right:12px;border-top-width:1px;border-right-width:1px}
+.corners i:nth-child(3){bottom:12px;left:12px;border-bottom-width:1px;border-left-width:1px}
+.corners i:nth-child(4){bottom:12px;right:12px;border-bottom-width:1px;border-right-width:1px}
+
+.actions{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + clamp(22px,5vh,48px));transform:translate(-50%,12px);
+  display:flex;gap:12px;opacity:0;pointer-events:none;transition:opacity .8s ease,transform .8s ease}
+body.ready .actions{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.btn{font:400 11px/1 var(--ui);letter-spacing:.32em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;
+  padding:16px 26px 16px 30px;border-radius:2px;border:1px solid transparent;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s ease,color .25s ease,border-color .25s ease}
+.btn.primary{color:#15120B;background:var(--gold);border-color:var(--gold)}
+.btn.primary:hover{background:#D8BC80}
+.btn.ghost{color:var(--cream);background:rgba(14,18,15,.45);border-color:rgba(200,168,103,.38)}
+.btn.ghost:hover{border-color:var(--gold);color:#fff}
+.btn:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.btn.busy{pointer-events:none;opacity:.45}
+
+#grain{position:fixed;inset:-140px;pointer-events:none;opacity:.05;background-size:200px 200px;animation:grain 1.1s steps(9) infinite}
+@keyframes grain{
+  0%{transform:translate(0,0)}11%{transform:translate(-37px,23px)}22%{transform:translate(29px,-41px)}
+  33%{transform:translate(-61px,-13px)}44%{transform:translate(17px,59px)}55%{transform:translate(53px,7px)}
+  66%{transform:translate(-11px,-67px)}77%{transform:translate(71px,37px)}88%{transform:translate(-47px,49px)}100%{transform:translate(0,0)}}
+#fade{position:fixed;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .85s ease}
+body.leaving #fade{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:560px){
+  .readout{display:none}
+  .brand .mark{height:36px}
+  .actions{flex-direction:column;align-items:stretch;width:min(300px,calc(100vw - 48px))}
+  .btn{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){#grain{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<h1 class="sr" data-i18n="h1">ARKO — Architecte d’intérieur</h1>
+<p class="sr" data-i18n="desc">ARKO, Otmane Kaidah, architecte d’intérieur : conception et aménagement intérieur, plans 2D, rendus 3D, dossiers de déclaration préalable et plans techniques.</p>
+
+<div id="loader" role="progressbar" aria-label="Chargement" data-i18n-aria="loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="ring">
+    <svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="46" fill="none" stroke="#6E5B36" stroke-width="1.5"/></svg>
+    <span id="pct">0%</span>
+  </div>
+</div>
+
+<a class="brand chrome" href="./" aria-label="ARKO, architecte d’intérieur" data-i18n-aria="brand_aria">
+  <svg class="mark" viewBox="294.0 157.0 212.0 322.0" aria-hidden="true"><path d="M300.00 373.00L300.00 263.00C300.00 207.77 344.77 163.00 400.00 163.00C455.23 163.00 500.00 207.77 500.00 263.00L500.00 373.00C500.00 428.23 455.23 473.00 400.00 473.00C344.77 473.00 300.00 428.23 300.00 373.00" fill="none" stroke="currentColor" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M470.71 192.29L300.00 318.00L470.71 443.71" fill="none" stroke="currentColor" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="txt"><svg class="word" viewBox="296.0 531.4 208.7 37.5" role="img" aria-label="ARKO"><path d="M321.46 552.64C317.00 542.75 314.91 538.15 314.14 535.91L314.09 535.91C313.40 538.06 310.91 544.10 307.23 552.64L321.46 552.64M305.90 556.04L301.09 567.14L297.04 567.14L312.00 532.95L316.51 532.95L332.03 567.14L327.83 567.14L322.82 556.04L305.90 556.04"/><path d="M361.95 548.64L372.75 548.64C378.47 548.64 381.33 546.66 381.33 542.25C381.33 538.23 378.46 536.26 372.96 536.26L361.95 536.26L361.95 548.64M361.95 551.96L361.95 567.14L358.11 567.14L358.11 532.95L373.80 532.95C380.55 532.95 385.29 535.96 385.29 542.09C385.29 546.14 383.38 549.16 378.96 550.26C381.45 550.91 384.39 552.72 384.39 558.65L384.39 560.10C384.39 562.80 384.38 565.75 384.78 567.14L380.85 567.14C380.36 565.65 380.46 562.89 380.46 560.23L380.46 559.09C380.46 553.60 378.31 551.96 372.03 551.96L361.95 551.96"/><path d="M413.53 533.10L419.16 533.10L419.16 549.42C424.30 544.96 431.77 538.73 438.23 533.10L445.39 533.10L428.39 547.70L446.38 567.14L439.17 567.14L424.23 550.76L419.16 554.85L419.16 567.14L413.53 567.14L413.53 533.10"/><path d="M473.67 549.88C473.67 556.99 477.85 563.25 485.85 563.25C493.82 563.25 497.75 557.05 497.75 550.11C497.75 543.30 493.67 536.99 485.54 536.99C477.91 536.99 473.67 543.04 473.67 549.88M503.70 550.01C503.70 559.59 497.25 567.86 485.60 567.86C474.51 567.86 467.71 559.98 467.71 550.01C467.71 540.58 474.73 532.38 485.80 532.38C496.91 532.38 503.70 540.61 503.70 550.01"/></svg><span class="tag" data-i18n="tag">Architecte d’intérieur</span></span>
+</a>
+<div class="lang" role="group" aria-label="Langue" data-i18n-aria="lang_group">
+  <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+  <button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+<div class="readout chrome" aria-hidden="true"><span>X <b id="rx">0000</b></span><span>Y <b id="ry">0000</b></span></div>
+<div class="corners chrome" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<nav class="actions" aria-label="Accès" data-i18n-aria="nav_aria">
+  <a id="enter" class="btn primary" href="accueil.html" data-keep-lang data-i18n="enter">Entrer</a>
+  <button id="reveal" class="btn ghost" type="button" data-i18n="reveal">Révéler</button>
+</nav>
+<script>
+window.ARKO_DICT = {
+  fr: { title: 'ARKO · Architecte d’intérieur', h1: 'ARKO — Architecte d’intérieur',
+        desc: 'ARKO, Otmane Kaidah, architecte d’intérieur : conception et aménagement intérieur, plans 2D, rendus 3D, dossiers de déclaration préalable et plans techniques.', loading: 'Chargement', brand_aria: 'ARKO, architecte d’intérieur',
+        tag: 'Architecte d’intérieur', lang_group: 'Langue', nav_aria: 'Accès', enter: 'Entrer', reveal: 'Révéler', back: 'Retour aux points',
+        loadfail: 'échec du chargement', nogl: 'WebGL indisponible' },
+  en: { title: 'ARKO · Interior architect', h1: 'ARKO — Interior architect',
+        desc: 'ARKO, Otmane Kaidah, interior architect: interior design and space planning, 2D plans, 3D renderings, planning applications and technical drawings.', loading: 'Loading', brand_aria: 'ARKO, interior architect',
+        tag: 'Interior architect', lang_group: 'Language', nav_aria: 'Access', enter: 'Enter', reveal: 'Reveal', back: 'Back to dots',
+        loadfail: 'loading failed', nogl: 'WebGL unavailable' },
+};
+// FR / EN for every ARKO page. Each page defines window.ARKO_DICT = { fr: {...}, en: {...} } first.
+// Order: ?lang= in the URL, then the visitor's last choice, then French.
+(() => {
+  const KEY = 'arko-lang';
+  const D = window.ARKO_DICT;
+  const q = new URLSearchParams(location.search).get('lang');
+  let stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) { /* storage blocked: the URL keeps the choice */ }
+  let lang = q === 'fr' || q === 'en' ? q : stored === 'en' ? 'en' : 'fr';
+  const t = (k) => (D[lang] && D[lang][k] != null ? D[lang][k] : D.fr[k] != null ? D.fr[k] : k);
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const v = t(el.dataset.i18n);
+      if (el.classList.contains('scr')) el.dataset.text = v;
+      el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.title = t(el.dataset.i18nTitle); });
+    if (D.fr.title) document.title = t('title');
+    const meta = document.querySelector('meta[name=description]');
+    if (meta && D.fr.desc) meta.setAttribute('content', t('desc'));
+    document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    // carry the choice to the other page even where storage is blocked
+    document.querySelectorAll('a[data-keep-lang]').forEach((a) => {
+      const base = a.dataset.base || (a.dataset.base = a.getAttribute('href'));
+      a.setAttribute('href', base + (base.includes('?') ? '&' : '?') + 'lang=' + lang);
+    });
+    window.dispatchEvent(new CustomEvent('arko-lang', { detail: lang }));
+  }
+  function set(l) {
+    if (l !== 'fr' && l !== 'en') return;
+    lang = l;
+    try { localStorage.setItem(KEY, l); } catch (e) { /* ignore */ }
+    const u = new URL(location.href);
+    if (u.searchParams.has('lang')) { u.searchParams.set('lang', l); history.replaceState(null, '', u); }
+    apply();
+  }
+  window.ARKO_I18N = { get lang() { return lang; }, t, set, apply };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-lang]');
+    if (b) set(b.dataset.lang);
+  });
+  apply();
+})();
+
+</script>
+
+<div id="grain" aria-hidden="true"></div>
+<div id="fade" aria-hidden="true"></div>
+<script type="module">
+const LOGO = {"word": {"viewBox": [296.0355224609375, 531.3807373046875, 208.66744995117188, 37.47503662109375], "fill": ["M321.46 552.64C317.00 542.75 314.91 538.15 314.14 535.91L314.09 535.91C313.40 538.06 310.91 544.10 307.23 552.64L321.46 552.64M305.90 556.04L301.09 567.14L297.04 567.14L312.00 532.95L316.51 532.95L332.03 567.14L327.83 567.14L322.82 556.04L305.90 556.04", "M361.95 548.64L372.75 548.64C378.47 548.64 381.33 546.66 381.33 542.25C381.33 538.23 378.46 536.26 372.96 536.26L361.95 536.26L361.95 548.64M361.95 551.96L361.95 567.14L358.11 567.14L358.11 532.95L373.80 532.95C380.55 532.95 385.29 535.96 385.29 542.09C385.29 546.14 383.38 549.16 378.96 550.26C381.45 550.91 384.39 552.72 384.39 558.65L384.39 560.10C384.39 562.80 384.38 565.75 384.78 567.14L380.85 567.14C380.36 565.65 380.46 562.89 380.46 560.23L380.46 559.09C380.46 553.60 378.31 551.96 372.03 551.96L361.95 551.96", "M413.53 533.10L419.16 533.10L419.16 549.42C424.30 544.96 431.77 538.73 438.23 533.10L445.39 533.10L428.39 547.70L446.38 567.14L439.17 567.14L424.23 550.76L419.16 554.85L419.16 567.14L413.53 567.14L413.53 533.10", "M473.67 549.88C473.67 556.99 477.85 563.25 485.85 563.25C493.82 563.25 497.75 557.05 497.75 550.11C497.75 543.30 493.67 536.99 485.54 536.99C477.91 536.99 473.67 543.04 473.67 549.88M503.70 550.01C503.70 559.59 497.25 567.86 485.60 567.86C474.51 567.86 467.71 559.98 467.71 550.01C467.71 540.58 474.73 532.38 485.80 532.38C496.91 532.38 503.70 540.61 503.70 550.01"]}};
+// ARKO entry page: a gold dot bust over the portrait, on deep olive. Shared by every build.
+// World units = photo pixels (1920 x 1080), origin at the photo centre, y up, z toward the viewer.
+// LOGO (wordmark paths from the ARKO logo PDF) is injected by the build.
+function startHero(THREE, loadAssets) {
+  const T = (k) => (window.ARKO_I18N ? window.ARKO_I18N.t(k) : k);
+  const PW = 1920, PH = 1080;
+  const GOLD = new THREE.Vector3(0.80, 0.60, 0.30);      // dot colour
+  const TERRA = new THREE.Vector3(0.66, 0.37, 0.26);     // logo TERRA: the cursor light's warmth
+  const BG = new THREE.Color(0x0e120f);
+  const OLIVE = new THREE.Vector3(0x2f / 255, 0x3b / 255, 0x32 / 255);
+  const RING_PX = 46;
+  const REVEAL_MS = 3600;
+  const SOFT = 150;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DEG = Math.PI / 180;
+
+  const $ = (s) => document.querySelector(s);
+  const canvas = $('#gl'), loader = $('#loader'), pctEl = $('#pct');
+  const btn = $('#reveal'), enter = $('#enter'), rx = $('#rx'), ry = $('#ry');
+
+  // ---------- film grain tile ----------
+  {
+    const c = document.createElement('canvas'); c.width = c.height = 200;
+    const g = c.getContext('2d'), id = g.createImageData(200, 200);
+    for (let i = 0; i < id.data.length; i += 4) {
+      const v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255;
+    }
+    g.putImageData(id, 0, 0);
+    $('#grain').style.backgroundImage = `url(${c.toDataURL()})`;
+  }
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+  } catch (e) { pctEl.textContent = T('nogl'); return; }
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  renderer.setClearColor(BG, 1);
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -4000, 4000);
+  camera.position.set(0, 0, 2000);
+  const view = { w: 1, h: 1, visW: 1, visH: 1, cy: 0, dpr: 1, unitPerPx: 1 };
+
+  const setPct = (p) => {
+    const v = Math.floor(p * 100);
+    pctEl.textContent = v + '%';
+    loader.setAttribute('aria-valuenow', String(v));
+  };
+  setPct(0);
+  loadAssets(setPct).then(build).catch((err) => { console.error(err); pctEl.textContent = T('loadfail'); });
+
+  function build({ dots: buf, photo }) {
+    // ---------- dots.bin ----------
+    const dv = new DataView(buf);
+    const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
+    if (magic !== 'DOTS') throw new Error('bad dot file');
+    const n = dv.getUint32(6, true);
+    const cx = dv.getFloat32(14, true), cyy = dv.getFloat32(18, true), cz = dv.getFloat32(22, true);
+    const ext = dv.getFloat32(26, true) / 32767;
+    const neckY = PH / 2 - dv.getUint16(30, true);
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3);
+    const aRnd = new Float32Array(n), aBri = new Float32Array(n), aSeed = new Float32Array(n);
+    let hx = 0, hz = 0, hc = 0, topY = -1e9;
+    for (let i = 0; i < n; i++) {
+      const o = 32 + i * 12;
+      const x = dv.getInt16(o, true) * ext + cx - PW / 2;
+      const y = PH / 2 - (dv.getInt16(o + 2, true) * ext + cyy);
+      const z = dv.getInt16(o + 4, true) * ext + cz;
+      pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
+      nor[i * 3] = dv.getInt8(o + 6) / 127; nor[i * 3 + 1] = -dv.getInt8(o + 7) / 127; nor[i * 3 + 2] = dv.getInt8(o + 8) / 127;
+      aRnd[i] = dv.getUint8(o + 9) / 255; aBri[i] = dv.getUint8(o + 10) / 255; aSeed[i] = Math.random();
+      if (y > neckY) { hx += x; hz += z; hc++; }
+      if (y > topY) topY = y;
+    }
+    const pivot = new THREE.Vector3(hx / hc, neckY, hz / hc);
+    const headCentre = new THREE.Vector2(hx / hc, (neckY + topY) / 2);
+
+    // ---------- textures ----------
+    const photoTex = new THREE.Texture(photo);
+    photoTex.colorSpace = THREE.NoColorSpace;
+    photoTex.minFilter = THREE.LinearFilter; photoTex.generateMipmaps = false;
+    photoTex.needsUpdate = true;
+    const textCanvas = document.createElement('canvas');
+
+    const shared = {
+      uBand: { value: PH }, uSoft: { value: SOFT }, uBandGlow: { value: 0 },
+      uPhoto: { value: photoTex }, uGold: { value: GOLD }, uOlive: { value: OLIVE },
+      uBg: { value: new THREE.Vector3(BG.r, BG.g, BG.b) }, uExit: { value: 0 },
+    };
+
+    // ---------- background: olive glow + a faint blueprint grid locked to the portrait ----------
+    const bgMat = new THREE.ShaderMaterial({
+      uniforms: { ...shared, uRes: { value: new THREE.Vector2(1, 1) }, uUnit: { value: 1 } },
+      vertexShader: /* glsl */`
+        varying vec3 vW;
+        void main(){ vW = (modelMatrix*vec4(position,1.)).xyz; gl_Position = projectionMatrix*viewMatrix*vec4(vW,1.); }`,
+      fragmentShader: /* glsl */`
+        uniform vec2 uRes; uniform float uUnit; uniform vec3 uBg, uOlive, uGold;
+        varying vec3 vW;
+        float grid(vec2 p, float cell, float w){
+          vec2 g = abs(fract(p / cell - 0.5) - 0.5) * cell;
+          return 1. - smoothstep(0., w, min(g.x, g.y));
+        }
+        void main(){
+          vec2 uv = gl_FragCoord.xy / uRes;
+          float d = length((uv - vec2(0.5, 0.6)) * vec2(uRes.x / uRes.y, 1.));
+          vec3 col = mix(uOlive * 0.78, uBg, smoothstep(0.0, 0.9, d));
+          float fadeG = 1. - smoothstep(0.25, 1.05, d);
+          col += uGold * (grid(vW.xy, 60., 1.1 * uUnit) * 0.016 + grid(vW.xy, 300., 1.3 * uUnit) * 0.034) * fadeG;
+          col *= 1. - 0.35 * smoothstep(0.6, 1.25, d);
+          gl_FragColor = vec4(col, 1.);
+        }`,
+      depthTest: false, depthWrite: false,
+    });
+    const bgQuad = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bgMat);
+    bgQuad.renderOrder = -1;
+    scene.add(bgQuad);
+
+    // ---------- banner: the ARKO wordmark (exact logo outlines) behind the bust ----------
+    const bannerMat = new THREE.ShaderMaterial({
+      uniforms: { ...shared, uText: { value: null }, uRect: { value: new THREE.Vector4() } },
+      vertexShader: /* glsl */`
+        varying vec3 vW;
+        void main(){ vW = (modelMatrix*vec4(position,1.)).xyz; gl_Position = projectionMatrix*viewMatrix*vec4(vW,1.); }`,
+      fragmentShader: /* glsl */`
+        uniform sampler2D uText, uPhoto; uniform vec4 uRect; uniform vec3 uGold, uOlive;
+        uniform float uBand, uSoft, uExit;
+        varying vec3 vW;
+        void main(){
+          vec2 t = (vW.xy - uRect.xy) / uRect.zw;
+          if (t.x < 0. || t.x > 1. || t.y < 0. || t.y > 1.) discard;
+          float a = texture2D(uText, t).a;
+          if (a < 0.003) discard;
+          float fade = smoothstep(0.0, 1.0, t.y);                         // bright at the top, gone at the bottom
+          vec3 calm = mix(uOlive * 0.55, vec3(0.62, 0.56, 0.47), fade);    // sand-stone, as on the logo
+          vec3 lit  = mix(uOlive * 0.25, uGold * 1.05, fade);              // after the reveal: gold to near-black olive
+          float local = clamp((vW.y - uBand) / uSoft, 0., 1.);
+          vec3 col = mix(calm, lit, smoothstep(0., 1., local));
+          float behind = 0.;                                               // soft bust silhouette
+          for (int i = 0; i < 16; i++) {
+            float a2 = float(i) * 2.39996;
+            float rr = 44. * sqrt((float(i) + 0.5) / 16.);
+            vec2 q = vW.xy + rr * vec2(cos(a2), sin(a2));
+            vec2 puv = vec2((q.x + 960.) / 1920., (q.y + 540.) / 1080.);
+            behind += (puv.x > 0. && puv.x < 1. && puv.y > 0. && puv.y < 1.) ? texture2D(uPhoto, puv).a : 0.;
+          }
+          behind = smoothstep(0.25, 0.85, behind / 16.);
+          col = mix(col, uOlive * 0.3, 0.75 * behind * (1. - local));
+          gl_FragColor = vec4(col, a * (1. - uExit));
+        }`,
+      transparent: true, depthTest: false, depthWrite: false,
+    });
+    const banner = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bannerMat);
+    banner.renderOrder = 0;
+    scene.add(banner);
+
+    // ---------- the photo, opened through a growing grid of circles ----------
+    const photoMat = new THREE.ShaderMaterial({
+      uniforms: { ...shared, uCell: { value: 8 } },
+      vertexShader: /* glsl */`
+        varying vec2 vUv; varying vec3 vW;
+        void main(){ vUv = uv; vW = (modelMatrix*vec4(position,1.)).xyz; gl_Position = projectionMatrix*viewMatrix*vec4(vW,1.); }`,
+      fragmentShader: /* glsl */`
+        uniform sampler2D uPhoto; uniform float uBand, uSoft, uCell, uBandGlow, uExit; uniform vec3 uGold;
+        varying vec2 vUv; varying vec3 vW;
+        void main(){
+          float local = clamp((vW.y - uBand) / uSoft, 0., 1.);
+          if (local <= 0.) discard;
+          vec2 g = fract(gl_FragCoord.xy / uCell) - 0.5;
+          float r = 0.74 * smoothstep(0.05, 0.95, local);
+          float aa = 1.2 / uCell;
+          float m = local >= 0.999 ? 1. : (1. - smoothstep(r - aa, r + aa, length(g))) * step(0.002, r);
+          vec4 tex = texture2D(uPhoto, vUv);
+          float glow = uBandGlow * exp(-pow((vW.y - uBand - uSoft * 0.1) / 24., 2.));
+          gl_FragColor = vec4(tex.rgb + uGold * glow * 0.7, tex.a * m * (1. - uExit));
+        }`,
+      transparent: true, depthTest: false, depthWrite: false,
+    });
+    const photoQuad = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), photoMat);
+    photoQuad.renderOrder = 1;
+    scene.add(photoQuad);
+
+    // ---------- the dot bust ----------
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    geo.setAttribute('aRnd', new THREE.BufferAttribute(aRnd, 1));
+    geo.setAttribute('aBri', new THREE.BufferAttribute(aBri, 1));
+    geo.setAttribute('aSeed', new THREE.BufferAttribute(aSeed, 1));
+    geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 5000);
+    const dotUni = {
+      ...shared,
+      uIntro: { value: 0 }, uSweepY: { value: PH }, uSweepAmt: { value: 0 },
+      uPx: { value: 1 }, uDpr: { value: 1 }, uRingC: { value: new THREE.Vector2() }, uRingR: { value: 40 },
+      uPivot: { value: pivot }, uNeckY: { value: neckY },
+      uHeadRot: { value: new THREE.Matrix3() }, uTorsoRot: { value: new THREE.Matrix3() },
+      uCursor: { value: new THREE.Vector3(0, 0, 400) }, uCursorAmt: { value: 0 }, uTerra: { value: TERRA },
+    };
+    const dotMat = new THREE.ShaderMaterial({
+      uniforms: dotUni,
+      vertexShader: /* glsl */`
+        uniform float uIntro, uSweepY, uSweepAmt, uPx, uDpr, uRingR, uNeckY, uCursorAmt, uBand, uSoft, uBandGlow, uExit;
+        uniform vec2 uRingC; uniform vec3 uPivot, uCursor, uGold, uTerra;
+        uniform mat3 uHeadRot, uTorsoRot; uniform sampler2D uPhoto;
+        attribute float aRnd, aBri, aSeed;
+        varying vec3 vCol; varying float vAlpha;
+        float ease(float t){ return t < .5 ? 4.*t*t*t : 1. - pow(-2.*t + 2., 3.) / 2.; }
+        void main(){
+          vec3 rest = position;
+          // the head turns toward the cursor; the shoulders follow a little
+          float wh = smoothstep(uNeckY - 50., uNeckY + 45., rest.y);
+          vec3 q = rest - uPivot;
+          vec3 p = mix(uTorsoRot * q, uHeadRot * q, wh) + uPivot;
+          vec3 nr = normalize(mix(uTorsoRot * normal, uHeadRot * normal, wh));
+
+          // reveal: everything the band has passed presses flat onto the photo
+          float local = clamp((rest.y - uBand) / uSoft, 0., 1.);
+          float flatK = smoothstep(0.0, 0.4, local);
+          p = mix(p, vec3(rest.xy, 0.), flatK);
+          nr = normalize(mix(nr, vec3(0., 0., 1.), flatK));
+
+          // intro: leave the ring and fly into place along a curve
+          float t = clamp((uIntro - aSeed * 0.45) / 0.55, 0., 1.);
+          float e = ease(t);
+          float ang = aSeed * 6.2831853;
+          vec3 start = vec3(uRingC + uRingR * vec2(cos(ang), sin(ang)), 0.);
+          vec3 mid = mix(start, p, 0.5) + vec3(-sin(ang), cos(ang), 0.) * uRingR * 4. * (aRnd - 0.5)
+                   + vec3(0., 0., 160. * (aRnd - 0.5));
+          vec3 P = mix(mix(start, mid, e), mix(mid, p, e), e);
+
+          // exit (Entrer): the dots stream outward and dissolve
+          float x = clamp(uExit * 1.25 - aSeed * 0.25, 0., 1.);
+          P += vec3(normalize(P.xy - uPivot.xy + 1e-3) * 900. * x * x, 500. * x * (aRnd - 0.3));
+
+          // light: mostly even, a key and a rim, plus the cursor light (warm terracotta)
+          float key = max(dot(nr, normalize(vec3(-0.5, 0.55, 0.65))), 0.);
+          float rim = pow(1. - clamp(nr.z, 0., 1.), 3.);
+          vec3 L = uCursor - P; float d = length(L);
+          float cur = uCursorAmt * max(dot(nr, L / d), 0.) / (1. + pow(d / 520., 2.));
+          float shade = 0.58 + 0.30 * key + 0.32 * rim;
+          float tone = 0.10 + 1.6 * pow(aBri, 1.5);
+          float sweep = uSweepAmt * exp(-pow((rest.y - uSweepY) / 36., 2.));
+          float glow = uBandGlow * exp(-pow((rest.y - uBand - uSoft * 0.1) / 22., 2.));
+          vec3 col = uGold * (shade * tone + 1.6 * sweep + 1.3 * glow) * 1.75 + uTerra * cur * tone * 2.6;
+          vec2 puv = vec2((rest.x + 960.) / 1920., (rest.y + 540.) / 1080.);
+          col = mix(col, texture2D(uPhoto, puv).rgb * 0.85, smoothstep(0.12, 0.5, local));
+
+          float facing = smoothstep(-0.2, 0.4, nr.z + 1.0 * max(-nr.y, 0.));   // keeps the underside of the chin
+          float ringA = mix(0.012, 1., smoothstep(0.0, 0.35, e));
+          vAlpha = mix(1., facing, e) * ringA * (1. - smoothstep(0.45, 0.95, local)) * 0.8 * (1. - x);
+          vCol = col;
+          gl_Position = projectionMatrix * viewMatrix * vec4(P, 1.);
+          gl_PointSize = max(uPx * mix(1.2, (1.6 + 0.9 * aRnd) * (0.55 + 0.85 * aBri), e), 1.6 * uDpr);
+        }`,
+      fragmentShader: /* glsl */`
+        varying vec3 vCol; varying float vAlpha;
+        void main(){
+          vec2 c = gl_PointCoord - 0.5;
+          float r2 = dot(c, c) * 4.;
+          float a = exp(-r2 * 3.) * (1. - smoothstep(0.65, 1., r2)) * vAlpha;
+          if (a < 0.003) discard;
+          gl_FragColor = vec4(vCol, a);
+        }`,
+      transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    const points = new THREE.Points(geo, dotMat);
+    points.renderOrder = 2;
+    points.frustumCulled = false;
+    scene.add(points);
+
+    // ---------- faint drifting dust ----------
+    const DUST = 420;
+    const dPos = new Float32Array(DUST * 3), dSeed = new Float32Array(DUST);
+    for (let i = 0; i < DUST; i++) {
+      dPos[i * 3] = Math.random(); dPos[i * 3 + 1] = Math.random(); dPos[i * 3 + 2] = Math.random();
+      dSeed[i] = Math.random();
+    }
+    const dGeo = new THREE.BufferGeometry();
+    dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+    dGeo.setAttribute('aSeed', new THREE.BufferAttribute(dSeed, 1));
+    dGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e5);
+    const dustMat = new THREE.ShaderMaterial({
+      uniforms: { uTime: { value: 0 }, uBox: { value: new THREE.Vector4() }, uPx: { value: 1 }, uAmt: { value: 0 } },
+      vertexShader: /* glsl */`
+        uniform float uTime, uPx, uAmt; uniform vec4 uBox; attribute float aSeed; varying float vA;
+        void main(){
+          vec3 p = position;
+          float y = fract(p.y + uTime * (0.004 + 0.01 * aSeed));
+          float x = fract(p.x + 0.015 * sin(uTime * 0.13 + aSeed * 40.));
+          vec3 w = vec3(uBox.x + x * uBox.z, uBox.y + y * uBox.w, (p.z - 0.5) * 600.);
+          vA = uAmt * (0.25 + 0.75 * fract(aSeed * 7.31)) * smoothstep(0., .12, y) * smoothstep(1., .85, y)
+             * (0.6 + 0.4 * sin(uTime * (0.6 + aSeed) + aSeed * 20.));
+          gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.);
+          gl_PointSize = uPx * (1.4 + 2.6 * aSeed);
+        }`,
+      fragmentShader: /* glsl */`
+        varying float vA;
+        void main(){ vec2 c = gl_PointCoord - .5; float a = exp(-dot(c,c) * 12.) * vA; if (a < .002) discard;
+          gl_FragColor = vec4(vec3(0.62, 0.52, 0.34), a); }`,
+      transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    const dust = new THREE.Points(dGeo, dustMat);
+    dust.renderOrder = 3; dust.frustumCulled = false;
+    scene.add(dust);
+
+    // ---------- layout ----------
+    const wordPaths = LOGO.word.fill.map((d) => new Path2D(d));
+    const [wx0, wy0, ww, wh] = LOGO.word.viewBox;
+    function drawBanner() {
+      const scale = Math.min(view.dpr, 2048 / view.w);
+      const target = view.w * 0.94 * scale;                    // wordmark spans the width
+      const k = target / ww;
+      const pad = Math.ceil(4 * scale);
+      textCanvas.width = Math.ceil(target + pad * 2);
+      textCanvas.height = Math.ceil(wh * k + pad * 2);
+      const g = textCanvas.getContext('2d');
+      g.clearRect(0, 0, textCanvas.width, textCanvas.height);
+      g.setTransform(k, 0, 0, k, pad - wx0 * k, pad - wy0 * k);
+      g.fillStyle = '#fff';
+      for (const p of wordPaths) g.fill(p, 'nonzero');
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      // WebGL2 texture storage is immutable: a resized canvas needs a fresh texture
+      const old = bannerMat.uniforms.uText.value;
+      const fresh = new THREE.CanvasTexture(textCanvas);
+      fresh.colorSpace = THREE.NoColorSpace; fresh.minFilter = THREE.LinearFilter; fresh.generateMipmaps = false;
+      fresh.needsUpdate = true;
+      bannerMat.uniforms.uText.value = fresh;
+      if (old) old.dispose();
+      const wWorld = view.visW * 0.94 * (textCanvas.width / target);
+      const hWorld = wWorld * textCanvas.height / textCanvas.width;
+      const yc = Math.min(headCentre.y + 30, view.cy + view.visH / 2 - hWorld / 2 - 0.08 * view.visH);
+      bannerMat.uniforms.uRect.value.set(-wWorld / 2, yc - hWorld / 2, wWorld, hWorld);
+    }
+
+    function layout() {
+      view.w = innerWidth; view.h = innerHeight;
+      view.dpr = Math.min(devicePixelRatio || 1, 2);
+      renderer.setPixelRatio(view.dpr);
+      renderer.setSize(view.w, view.h, false);
+      let visH = PH / 1.12;                             // portrait about 12% larger than fit-to-height
+      let visW = visH * view.w / view.h;
+      let cy;
+      if (visW < 1300) {                                // narrow screens: keep the shoulders in view
+        visW = 1300; visH = visW * view.h / view.w;
+        cy = -PH / 2 + visH / 2 - 10;
+      } else {
+        cy = (PH / 2 - 0.035 * PH) - visH / 2;
+      }
+      Object.assign(view, { visW, visH, cy, unitPerPx: visH / view.h });
+      camera.left = -visW / 2; camera.right = visW / 2;
+      camera.top = cy + visH / 2; camera.bottom = cy - visH / 2;
+      camera.updateProjectionMatrix();
+      for (const m of [banner, bgQuad]) { m.scale.set(visW, visH, 1); m.position.set(0, cy, -5); }
+      bgMat.uniforms.uRes.value.set(view.w * view.dpr, view.h * view.dpr);
+      bgMat.uniforms.uUnit.value = view.unitPerPx;
+      dotUni.uPx.value = view.h / visH * view.dpr; dotUni.uDpr.value = view.dpr;
+      dotUni.uRingC.value.set(0, cy);
+      dotUni.uRingR.value = RING_PX * view.unitPerPx;
+      photoMat.uniforms.uCell.value = 7 * view.dpr;
+      dustMat.uniforms.uBox.value.set(-visW / 2, cy - visH / 2, visW, visH);
+      dustMat.uniforms.uPx.value = view.dpr;
+      drawBanner();
+    }
+    layout();
+    addEventListener('resize', layout);
+
+    // ---------- interaction ----------
+    const pointer = { x: 0, y: 0, active: false, moved: false };
+    addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; pointer.moved = true; });
+    addEventListener('pointerout', (e) => { if (!e.relatedTarget) pointer.active = false; });
+    addEventListener('blur', () => { pointer.active = false; });
+    const toWorld = (x, y) => [camera.left + (x / view.w) * view.visW, camera.top - (y / view.h) * view.visH];
+
+    let state = 'loading';          // loading → intro → sweep → dots ⇄ (facing → toPhoto → photo → toDots); exit
+    let tState = 0;
+    let yaw = 0, pitch = 0, cursorAmt = 0, dustAmt = 0;
+    const BAND_TOP = PH / 2 + SOFT + 12, BAND_BOT = -PH / 2 - SOFT - 12;
+    const headRot = new THREE.Matrix4(), torsoRot = new THREE.Matrix4(), tmp = new THREE.Matrix4();
+    const easeIO = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+    btn.addEventListener('click', () => {
+      if (state === 'dots') { state = 'facing'; tState = performance.now(); btn.classList.add('busy'); }
+      else if (state === 'photo') { state = 'toDots'; tState = performance.now(); points.visible = true; btn.classList.add('busy'); }
+    });
+    enter.addEventListener('click', (e) => {
+      if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;   // let the browser handle it
+      e.preventDefault();
+      if (state === 'exit') return;
+      state = 'exit'; tState = performance.now(); points.visible = true;
+      document.body.classList.add('leaving');
+      setTimeout(() => { location.href = enter.href; }, 900);
+    });
+    addEventListener('pageshow', (e) => {           // back from accueil.html (bfcache): restore the page
+      if (!e.persisted) return;
+      document.body.classList.remove('leaving');
+      shared.uExit.value = 0;
+      state = shared.uBand.value < 0 ? 'photo' : 'dots';
+      points.visible = state === 'dots';
+    });
+
+    setPct(1);
+    let last = performance.now();
+    setTimeout(() => {
+      loader.classList.add('done');
+      state = 'intro'; tState = performance.now();
+      if (reduce) { dotUni.uIntro.value = 1; state = 'dots'; dustAmt = 1; ready(); }
+    }, 180);
+    function ready() { document.body.classList.add('ready'); btn.classList.remove('busy'); }
+
+    const pad4 = (v) => String(Math.max(0, Math.round(v))).padStart(4, '0');
+
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const time = now / 1000;
+      const k = (rate) => 1 - Math.exp(-dt * rate);
+
+      let tYaw = 0, tPitch = 0, track = false;
+      if (state === 'intro') {
+        const u = (now - tState) / 2300;
+        dotUni.uIntro.value = Math.min(1, u);
+        if (u >= 1) { state = 'sweep'; tState = now; }
+      } else if (state === 'sweep') {
+        const u = Math.min(1, (now - tState) / 1500);
+        const yTop = PH / 2 - 60, yBot = -PH / 2 + 40;
+        dotUni.uSweepY.value = yTop + (yBot - yTop) * easeIO(u);
+        dotUni.uSweepAmt.value = Math.sin(Math.PI * Math.min(1, u * 1.08));
+        if (u >= 1) { dotUni.uSweepAmt.value = 0; state = 'dots'; ready(); }
+      } else if (state === 'dots') {
+        track = true;
+      } else if (state === 'facing') {
+        if ((Math.abs(yaw) < 0.4 * DEG && Math.abs(pitch) < 0.4 * DEG) || now - tState > 1100) { state = 'toPhoto'; tState = now; }
+      } else if (state === 'toPhoto' || state === 'toDots') {
+        const u = Math.min(1, (now - tState) / REVEAL_MS);
+        const e = easeIO(u);
+        shared.uBand.value = state === 'toPhoto' ? BAND_TOP + (BAND_BOT - BAND_TOP) * e : BAND_BOT + (BAND_TOP - BAND_BOT) * e;
+        shared.uBandGlow.value = Math.sin(Math.PI * u);
+        if (u >= 1) {
+          shared.uBandGlow.value = 0;
+          // the key lives on the button so a language switch keeps the right label
+          if (state === 'toPhoto') { state = 'photo'; points.visible = false; btn.dataset.i18n = 'back'; btn.textContent = T('back'); }
+          else { state = 'dots'; btn.dataset.i18n = 'reveal'; btn.textContent = T('reveal'); }
+          btn.classList.remove('busy');
+        }
+      } else if (state === 'exit') {
+        shared.uExit.value = Math.min(1, (now - tState) / 850);
+      }
+
+      if (track && !reduce) {
+        if (pointer.moved) {
+          const [wx, wy] = toWorld(pointer.x, pointer.y);
+          tYaw = Math.max(-1, Math.min(1, (wx - headCentre.x) / (view.visW * 0.42))) * 30 * DEG;
+          tPitch = -Math.max(-1, Math.min(1, (wy - headCentre.y) / (view.visH * 0.45))) * 14 * DEG;
+        } else {
+          tYaw = Math.sin(time * 0.42) * 7 * DEG;
+          tPitch = Math.sin(time * 0.29 + 1.3) * 2.5 * DEG;
+        }
+      }
+      const rate = state === 'facing' ? 6.5 : 3.0;
+      yaw += (tYaw - yaw) * k(rate);
+      pitch += (tPitch - pitch) * k(rate);
+      headRot.makeRotationY(yaw).multiply(tmp.makeRotationX(pitch));
+      torsoRot.makeRotationY(yaw * 0.16).multiply(tmp.makeRotationX(pitch * 0.08));
+      dotUni.uHeadRot.value.setFromMatrix4(headRot);
+      dotUni.uTorsoRot.value.setFromMatrix4(torsoRot);
+
+      const wantLight = track && pointer.active && pointer.moved ? 1 : 0;
+      cursorAmt += (wantLight - cursorAmt) * k(state === 'dots' ? 4 : 8);
+      dotUni.uCursorAmt.value = cursorAmt;
+      if (pointer.moved) {
+        const [wx, wy] = toWorld(pointer.x, pointer.y);
+        dotUni.uCursor.value.set(wx, wy, 380);
+        rx.textContent = pad4(wx + PW / 2); ry.textContent = pad4(PH / 2 - wy);   // photo-pixel coordinates
+      }
+
+      const wantDust = state === 'loading' || state === 'exit' ? 0 : (state === 'photo' ? 0.35 : 1);
+      dustAmt += (wantDust - dustAmt) * k(state === 'exit' ? 6 : 1.2);
+      dustMat.uniforms.uAmt.value = dustAmt * 0.5;
+      dustMat.uniforms.uTime.value = time;
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+}
+
+import * as THREE from './vendor/three.module.min.js';
+
+// Real download progress: bytes received / exact file sizes (written in at build time).
+async function loadAssets(onProgress) {
+  const files = [
+    { url: 'dots.bin', size: 936032, kind: 'buffer' },
+    { url: 'photo-cutout.webp', size: 184432, kind: 'image' },
+  ];
+  const total = files.reduce((a, f) => a + f.size, 0);
+  const got = files.map(() => 0);
+  const report = () => onProgress(Math.min(1, got.reduce((a, b) => a + b, 0) / total));
+  const one = async (f, i) => {
+    const res = await fetch(f.url, { cache: 'force-cache' });
+    if (!res.ok) throw new Error(`${f.url}: ${res.status}`);
+    const chunks = [];
+    if (res.body && res.body.getReader) {
+      const reader = res.body.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        got[i] += value.length;
+        report();
+      }
+    } else {
+      chunks.push(new Uint8Array(await res.arrayBuffer()));
+      got[i] = f.size;
+      report();
+    }
+    got[i] = f.size;
+    const blob = new Blob(chunks);
+    if (f.kind === 'buffer') return blob.arrayBuffer();
+    const img = new Image();
+    img.src = URL.createObjectURL(blob);
+    await img.decode();
+    return img;
+  };
+  const [dots, photo] = await Promise.all(files.map(one));
+  await document.fonts.load('300 12px "Lexend"');
+  report();
+  return { dots, photo };
+}
+
+startHero(THREE, loadAssets);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Services d’architecture d’intérieur · ARKO</title>
+<meta name="description" content="ARKO, Otmane Kaidah, architecte d’intérieur : conception intérieure, plans 2D, rendus 3D, dossiers de déclaration préalable, plans techniques. Contact par téléphone.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0E120F">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARKO">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="Services d’architecture d’intérieur · ARKO">
+<meta property="og:description" content="ARKO, Otmane Kaidah, architecte d’intérieur : conception et aménagement intérieur, plans 2D, rendus 3D, dossiers de déclaration préalable et plans techniques.">
+<meta property="og:image" content="https://otmanekaidah123-crypto.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ARKO, Otmane Kaidah, architecte d’intérieur">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://otmanekaidah123-crypto.github.io/accueil.html">
+<meta property="og:url" content="https://otmanekaidah123-crypto.github.io/accueil.html">
+<link rel="alternate" hreflang="fr" href="https://otmanekaidah123-crypto.github.io/accueil.html">
+<link rel="alternate" hreflang="en" href="https://otmanekaidah123-crypto.github.io/accueil.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://otmanekaidah123-crypto.github.io/accueil.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "ARKO", "alternateName": "ARKO – Otmane Kaidah, architecte d’intérieur", "description": "ARKO, Otmane Kaidah, architecte d’intérieur : conception et aménagement intérieur, plans 2D, rendus 3D, dossiers de déclaration préalable et plans techniques.", "telephone": "+33781998491", "image": "https://otmanekaidah123-crypto.github.io/og-image.jpg", "logo": "https://otmanekaidah123-crypto.github.io/icon-512.png", "founder": {"@type": "Person", "name": "Otmane Kaidah", "jobTitle": "Architecte d’intérieur"}, "knowsAbout": ["Architecture d’intérieur", "Aménagement intérieur", "Plans 2D", "Rendus 3D", "Déclaration préalable de travaux", "Plans techniques"], "url": "https://otmanekaidah123-crypto.github.io/"}</script>
+<style>
+/* Layout: one fixed WebGL scene (a house that assembles itself as you scroll) behind tall sections.
+   Each section pins a small text panel; a 2D HUD layer draws dimensions and labels over the model. */
+@font-face{font-family:"Lexend";src:url("vendor/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("vendor/jetbrains-mono-latin.woff2") format("woff2");font-weight:100 800;font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#0E120F; --olive:#2F3B32;
+  --gold:#C8A867; --gold-soft:rgba(200,168,103,.32); --gold-faint:rgba(200,168,103,.12);
+  --cream:#F3EEE6; --sand:#E4DACB; --stone:#8B8378; --terra:#A85E43;
+  --ui:"Lexend","Century Gothic","Avenir Next",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --edge:clamp(18px,3vw,40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--sand);font:300 16px/1.65 var(--ui);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:300;color:var(--cream);margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.mono{font-family:var(--mono);font-weight:400;font-size:12px;line-height:1.45;letter-spacing:.02em}
+
+/* ---------- fixed layers ---------- */
+#scene,#hud{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#scene{z-index:0}
+#hud{z-index:1;pointer-events:none}
+body.no-gl{background:
+  radial-gradient(900px 600px at 70% 10%,rgba(47,59,50,.6),transparent 70%),
+  linear-gradient(rgba(200,168,103,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,168,103,.04) 1px,transparent 1px) var(--bg);
+  background-size:auto,64px 64px,64px 64px;background-attachment:fixed}
+body.no-gl #scene,body.no-gl #hud{display:none}
+#loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);transition:opacity .6s ease,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .mono{color:var(--gold);font-size:13px;letter-spacing:.08em}
+
+.chrome{position:fixed;z-index:10;pointer-events:none}
+.chrome a,.chrome button{pointer-events:auto}
+.c-tl{top:calc(env(safe-area-inset-top,0px) + var(--edge));left:calc(env(safe-area-inset-left,0px) + var(--edge))}
+.c-tr{top:calc(env(safe-area-inset-top,0px) + var(--edge));right:calc(env(safe-area-inset-right,0px) + var(--edge));text-align:right;max-width:250px;display:grid;justify-items:end;gap:14px}
+.c-bl{bottom:calc(env(safe-area-inset-bottom,0px) + var(--edge));left:calc(env(safe-area-inset-left,0px) + var(--edge))}
+.c-br{bottom:calc(env(safe-area-inset-bottom,0px) + var(--edge));right:calc(env(safe-area-inset-right,0px) + var(--edge))}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);text-decoration:none}
+.brand .mark{height:40px;width:auto}
+.brand .word{height:11px;width:auto;fill:var(--cream);display:block}
+.brand .sub{display:block;margin-top:9px;color:var(--stone)}
+.c-tr .mono{color:var(--sand)}
+.c-tr .slash{color:var(--gold)}
+.lang{display:inline-flex;align-items:center;border:1px solid var(--gold-soft);background:rgba(14,18,15,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lang button{font:400 11px/1 var(--mono);letter-spacing:.12em;color:var(--stone);background:none;border:0;padding:10px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{color:#15120B;background:var(--gold)}
+.lang button:not([aria-pressed="true"]):hover{color:var(--cream)}
+.phase{color:var(--sand)}
+.phase b{font-weight:400;color:var(--gold)}
+.phase .bar{display:block;width:180px;height:1px;background:var(--gold-faint);margin-top:10px;position:relative;overflow:hidden}
+.phase .bar i{position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
+.callchip{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#15120B;background:var(--gold);padding:12px 16px;font:400 12px/1 var(--mono);letter-spacing:.06em}
+.callchip:hover{background:#D8BC80}
+
+/* ---------- sections ---------- */
+main{position:relative;z-index:5}
+.sec{position:relative;min-height:175vh;padding:0 calc(env(safe-area-inset-right,0px) + var(--edge)) 0 calc(env(safe-area-inset-left,0px) + var(--edge))}
+.sec.hero{min-height:150vh}
+.panel{position:sticky;top:22vh;width:min(430px,100%);padding:26px 26px 28px;
+  background:linear-gradient(180deg,rgba(14,18,15,.8),rgba(14,18,15,.64));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid var(--gold-faint)}
+.panel::before,.panel::after{content:"";position:absolute;width:14px;height:14px;border:0 solid var(--gold)}
+.panel::before{top:-1px;left:-1px;border-top-width:1px;border-left-width:1px}
+.panel::after{bottom:-1px;right:-1px;border-bottom-width:1px;border-right-width:1px}
+.sec.right .panel{margin-left:auto}
+.k{display:block;color:var(--gold);margin-bottom:14px}
+.panel h2{font-size:clamp(26px,2.6vw,38px);line-height:1.12;margin-bottom:14px}
+.panel p{color:var(--sand)}
+.panel ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:7px}
+.panel li{padding-left:18px;position:relative;color:var(--sand);font-size:15px}
+.panel li::before{content:"";position:absolute;left:0;top:.8em;width:9px;height:1px;background:var(--gold)}
+
+.hero .intro{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22vh);max-width:660px}
+.hero h1{font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:-.01em;margin:14px 0 20px;text-shadow:0 2px 30px rgba(14,18,15,.6)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{max-width:46ch;font-size:clamp(15px,1.2vw,18px);text-shadow:0 1px 16px rgba(14,18,15,.9)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:400 11px/1 var(--ui);letter-spacing:.3em;text-transform:uppercase;text-decoration:none;
+  white-space:nowrap;cursor:pointer;padding:16px 24px 16px 27px;border:1px solid var(--gold-soft);background:rgba(14,18,15,.4);color:var(--cream);
+  transition:background .25s,border-color .25s,color .25s}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#15120B}
+.btn.primary:hover{background:#D8BC80}
+
+/* ---------- contact ---------- */
+.sec.contact{min-height:auto;padding-top:30vh;padding-bottom:12vh}
+.contact .panel{position:relative;top:0;width:min(1020px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,3.4vw,44px)}
+.contact h2{font-size:clamp(32px,3.8vw,54px);line-height:1.05}
+.phone{display:block;margin:26px 0 16px;font:300 clamp(22px,2.5vw,34px)/1.1 var(--mono);color:var(--gold);text-decoration:none;white-space:nowrap}
+.phone:hover{color:#D8BC80}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.note{margin-top:12px;font-size:13px;color:var(--stone);min-height:1.6em}
+form.brief{display:grid;gap:20px;min-width:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.flabel,legend{display:block;padding:0;margin-bottom:9px;color:var(--gold);font:400 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.choices{display:flex;flex-wrap:wrap;gap:7px}
+.choices input{position:absolute;opacity:0;pointer-events:none}
+.choices label{border:1px solid var(--gold-soft);padding:9px 12px;font:300 13px/1 var(--ui);color:var(--sand);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.choices input:checked+label{background:var(--gold);border-color:var(--gold);color:#15120B}
+.choices input:focus-visible+label{outline:1px solid var(--gold);outline-offset:3px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+input[type=text],textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--gold-soft);color:var(--cream);font:300 16px/1.5 var(--ui);padding:7px 0;border-radius:0}
+input[type=text]:focus,textarea:focus{outline:none;border-bottom-color:var(--gold)}
+textarea{resize:vertical;min-height:84px}
+::placeholder{color:#5f5a52}
+.err{color:#D9917A}
+footer{position:relative;z-index:5;padding:28px calc(env(safe-area-inset-right,0px) + var(--edge)) calc(28px + env(safe-area-inset-bottom,0px)) calc(env(safe-area-inset-left,0px) + var(--edge));
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--stone);background:linear-gradient(transparent,rgba(14,18,15,.9) 40%)}
+footer a{color:var(--sand);text-decoration:none;border-bottom:1px solid var(--gold-soft)}
+
+.c-bl{transition:opacity .4s ease}
+body.at-end .c-bl{opacity:0}
+@media (max-width:860px){
+  .c-tr .services{display:none}
+  .contact .panel{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .brand .mark{height:34px}
+  .brand .sub{display:none}
+  .phase .bar{width:120px}
+  .sec{min-height:150svh}
+  .panel{position:sticky;top:50svh;padding:20px 20px 22px}
+  .panel h2{font-size:24px}
+  .panel li{font-size:14px}
+  .sec.right .panel{margin-left:0}
+  .hero .intro{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16vh)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .c-br{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+<div id="loader" aria-hidden="true"><span class="mono" data-i18n="loader">[ ARKO ] Assemblage du modèle 3D</span></div>
+
+<div class="chrome c-tl">
+  <a class="brand" href="index.html" data-keep-lang data-i18n-title="brand_title" title="Revoir la page d’entrée"><svg class="mark" viewBox="294.0 157.0 212.0 322.0" aria-hidden="true"><path d="M300.00 373.00L300.00 263.00C300.00 207.77 344.77 163.00 400.00 163.00C455.23 163.00 500.00 207.77 500.00 263.00L500.00 373.00C500.00 428.23 455.23 473.00 400.00 473.00C344.77 473.00 300.00 428.23 300.00 373.00" fill="none" stroke="currentColor" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M470.71 192.29L300.00 318.00L470.71 443.71" fill="none" stroke="currentColor" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/></svg><span><svg class="word" viewBox="296.0 531.4 208.7 37.5" role="img" aria-label="ARKO"><path d="M321.46 552.64C317.00 542.75 314.91 538.15 314.14 535.91L314.09 535.91C313.40 538.06 310.91 544.10 307.23 552.64L321.46 552.64M305.90 556.04L301.09 567.14L297.04 567.14L312.00 532.95L316.51 532.95L332.03 567.14L327.83 567.14L322.82 556.04L305.90 556.04"/><path d="M361.95 548.64L372.75 548.64C378.47 548.64 381.33 546.66 381.33 542.25C381.33 538.23 378.46 536.26 372.96 536.26L361.95 536.26L361.95 548.64M361.95 551.96L361.95 567.14L358.11 567.14L358.11 532.95L373.80 532.95C380.55 532.95 385.29 535.96 385.29 542.09C385.29 546.14 383.38 549.16 378.96 550.26C381.45 550.91 384.39 552.72 384.39 558.65L384.39 560.10C384.39 562.80 384.38 565.75 384.78 567.14L380.85 567.14C380.36 565.65 380.46 562.89 380.46 560.23L380.46 559.09C380.46 553.60 378.31 551.96 372.03 551.96L361.95 551.96"/><path d="M413.53 533.10L419.16 533.10L419.16 549.42C424.30 544.96 431.77 538.73 438.23 533.10L445.39 533.10L428.39 547.70L446.38 567.14L439.17 567.14L424.23 550.76L419.16 554.85L419.16 567.14L413.53 567.14L413.53 533.10"/><path d="M473.67 549.88C473.67 556.99 477.85 563.25 485.85 563.25C493.82 563.25 497.75 557.05 497.75 550.11C497.75 543.30 493.67 536.99 485.54 536.99C477.91 536.99 473.67 543.04 473.67 549.88M503.70 550.01C503.70 559.59 497.25 567.86 485.60 567.86C474.51 567.86 467.71 559.98 467.71 550.01C467.71 540.58 474.73 532.38 485.80 532.38C496.91 532.38 503.70 540.61 503.70 550.01"/></svg><span class="sub mono" data-i18n="sub">// Architecte d’intérieur</span></span></a>
+</div>
+<div class="chrome c-tr">
+  <div class="lang" role="group" data-i18n-aria="lang_group" aria-label="Langue">
+    <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <div class="services" aria-hidden="true">
+    <p class="mono"><span class="slash">//////</span> Services</p>
+    <p class="mono" style="margin-top:8px" data-i18n="tr_text">Conception, plans, rendus 3D, dossiers DP et plans techniques. Défilez : l’espace se construit avec vous.</p>
+  </div>
+</div>
+<div class="chrome c-bl" aria-hidden="true">
+  <p class="mono phase"><b id="ph-num">00</b> / 07 · <span id="ph-name">Défilez pour construire</span><span class="bar"><i id="ph-bar"></i></span></p>
+</div>
+<div class="chrome c-br">
+  <a class="callchip" href="tel:+33781998491" data-i18n-aria="call_aria" aria-label="Appeler le +33 7 81 99 84 91">☏ +33 7 81 99 84 91</a>
+</div>
+
+<main>
+  <section class="sec hero" data-phase="ph0" aria-labelledby="hero-title">
+    <div class="intro">
+      <span class="k mono" data-i18n="hero_k">// Architecte d’intérieur · ARKO</span>
+      <h1 id="hero-title" data-i18n-html="hero_h1">Votre intérieur, <em>du plan au rendu 3D.</em></h1>
+      <p class="lead" data-i18n="hero_lead">Je conçois l’aménagement de vos espaces, je dessine les plans, je réalise les rendus 3D et je prépare les dossiers de déclaration préalable.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact" data-i18n="cta_contact">Me contacter</a>
+        <a class="btn" href="#conception" data-i18n="cta_discover">Découvrir</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec right" id="conception" data-phase="ph1" aria-labelledby="s1">
+    <div class="panel">
+      <span class="k mono scr" data-i18n="s1_k">01 — Conception</span>
+      <h2 id="s1" class="scr" data-i18n="s1_h">Conception et aménagement intérieur</h2>
+      <p data-i18n="s1_p">Je pars de vos usages pour organiser l’espace.</p>
+      <ul><li data-i18n="s1_l1">Organisation des espaces et circulations</li><li data-i18n="s1_l2">Matériaux, couleurs et lumière</li><li data-i18n="s1_l3">Mobilier et rangements</li></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="plans" data-phase="ph2" aria-labelledby="s2">
+    <div class="panel">
+      <span class="k mono scr" data-i18n="s2_k">02 — Plans 2D</span>
+      <h2 id="s2" class="scr" data-i18n="s2_h">Le plan d’abord</h2>
+      <p data-i18n="s2_p">Des plans clairs, cotés, prêts pour les artisans.</p>
+      <ul><li data-i18n="s2_l1">Plans d’aménagement et de sol</li><li data-i18n="s2_l2">Coupes et plans de plafond</li><li data-i18n="s2_l3">Développés de murs et élévations</li></ul>
+    </div>
+  </section>
+
+  <section class="sec right" id="rendus" data-phase="ph3" aria-labelledby="s3">
+    <div class="panel">
+      <span class="k mono scr" data-i18n="s3_k">03 — Modélisation et rendus 3D</span>
+      <h2 id="s3" class="scr" data-i18n="s3_h">Voir avant de construire</h2>
+      <p data-i18n="s3_p">Les volumes, la lumière et les matières, avant les travaux.</p>
+      <ul><li data-i18n="s3_l1">Modélisation 3D de l’espace</li><li data-i18n="s3_l2">Rendus photoréalistes</li><li data-i18n="s3_l3">Maquettes pour décider sereinement</li></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="dossiers" data-phase="ph4" aria-labelledby="s4">
+    <div class="panel">
+      <span class="k mono scr" data-i18n="s4_k">04 — Dossiers administratifs</span>
+      <h2 id="s4" class="scr" data-i18n="s4_h">Prêt à déposer</h2>
+      <p data-i18n="s4_p">Les pièces graphiques pour vos démarches en mairie.</p>
+      <ul><li data-i18n="s4_l1">Déclaration préalable de travaux (DP)</li><li data-i18n="s4_l2">Pièces graphiques du permis de construire</li><li data-i18n="s4_l3">Plans de masse, coupes, façades, insertions</li></ul>
+    </div>
+  </section>
+
+  <section class="sec right" id="technique" data-phase="ph5" aria-labelledby="s5">
+    <div class="panel">
+      <span class="k mono scr" data-i18n="s5_k">05 — Plans techniques</span>
+      <h2 id="s5" class="scr" data-i18n="s5_h">Eau, chauffage, électricité</h2>
+      <p data-i18n="s5_p">Les réseaux dessinés avec l’aménagement, pas après.</p>
+      <ul><li data-i18n="s5_l1">Alimentation en eau et assainissement</li><li data-i18n="s5_l2">Chauffage</li><li data-i18n="s5_l3">Implantation électrique : prises, interrupteurs, éclairage</li></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="facades" data-phase="ph6" aria-labelledby="s6">
+    <div class="panel">
+      <span class="k mono scr" data-i18n="s6_k">06 — Bâtiments et façades</span>
+      <h2 id="s6" class="scr" data-i18n="s6_h">De l’intérieur à l’enveloppe</h2>
+      <p data-i18n="s6_p">Pour les logements comme pour les bâtiments professionnels.</p>
+      <ul><li data-i18n="s6_l1">Design intérieur et extérieur de bâtiments</li><li data-i18n="s6_l2">Réaménagement de locaux et d’entrepôts</li><li data-i18n="s6_l3">Façades, bardages, menuiseries</li></ul>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contact" data-phase="ph7" aria-labelledby="contact-title">
+    <div class="panel">
+      <div>
+        <span class="k mono scr" data-i18n="c_k">07 — Contact</span>
+        <h2 id="contact-title" data-i18n="c_h">Parlons de votre projet.</h2>
+        <p data-i18n="c_p">Appelez-moi, ou décrivez votre projet : le message part par SMS depuis votre téléphone.</p>
+        <a class="phone" href="tel:+33781998491">+33 7 81 99 84 91</a>
+        <div class="row">
+          <a class="btn primary" href="tel:+33781998491" data-i18n="c_call">Appeler</a>
+          <button class="btn" type="button" id="copy-num" data-i18n="c_copynum">Copier le numéro</button>
+        </div>
+        <p class="note" id="copy-note" role="status"></p>
+      </div>
+      <form class="brief" id="brief" novalidate>
+        <fieldset>
+          <legend data-i18n="f_legend">Votre projet</legend>
+          <div class="choices">
+            <input type="radio" name="type" id="t1" value="t1"><label for="t1" data-i18n="t1">Aménagement intérieur</label>
+            <input type="radio" name="type" id="t2" value="t2"><label for="t2" data-i18n="t2">Plans 2D</label>
+            <input type="radio" name="type" id="t3" value="t3"><label for="t3" data-i18n="t3">Rendus 3D</label>
+            <input type="radio" name="type" id="t4" value="t4"><label for="t4" data-i18n="t4">Dossier DP</label>
+            <input type="radio" name="type" id="t5" value="t5"><label for="t5" data-i18n="t5">Plans techniques</label>
+            <input type="radio" name="type" id="t6" value="t6"><label for="t6" data-i18n="t6">Autre</label>
+          </div>
+        </fieldset>
+        <div class="two">
+          <div><label class="flabel" for="f-surface" data-i18n="f_area">Surface (facultatif)</label><input type="text" id="f-surface" data-i18n-ph="f_area_ph" placeholder="ex. 65 m²" autocomplete="off"></div>
+          <div><label class="flabel" for="f-ville" data-i18n="f_city">Ville (facultatif)</label><input type="text" id="f-ville" data-i18n-ph="f_city_ph" placeholder="ex. Lille" autocomplete="address-level2"></div>
+        </div>
+        <div><label class="flabel" for="f-name" data-i18n="f_name">Votre nom</label><input type="text" id="f-name" data-i18n-ph="f_name_ph" placeholder="Prénom et nom" autocomplete="name"></div>
+        <div><label class="flabel" for="f-msg" data-i18n="f_msg">Message</label><textarea id="f-msg" data-i18n-ph="f_msg_ph" placeholder="Ce que vous souhaitez faire, vos délais…"></textarea></div>
+        <div class="row">
+          <button class="btn primary" type="submit" data-i18n="f_send">Envoyer par SMS</button>
+          <button class="btn" type="button" id="copy-msg" data-i18n="f_copy">Copier le message</button>
+        </div>
+        <p class="note" id="form-note" role="status" data-i18n="f_note">« Envoyer par SMS » ouvre l’application SMS de votre téléphone avec le message prêt. Sur ordinateur, copiez le message.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="mono">
+  <span data-i18n="foot">© 2026 ARKO · Otmane Kaidah, architecte d’intérieur</span>
+  <a href="index.html" data-keep-lang data-i18n="foot_back">Revoir la page d’entrée</a>
+</footer>
+
+<script>
+// ---------- FR / EN ----------
+window.ARKO_DICT = {
+  fr: {
+    title: 'Services d’architecture d’intérieur · ARKO',
+    desc: 'ARKO, Otmane Kaidah, architecte d’intérieur : conception intérieure, plans 2D, rendus 3D, dossiers de déclaration préalable, plans techniques. Contact par téléphone.',
+    loader: '[ ARKO ] Assemblage du modèle 3D', sub: '// Architecte d’intérieur', brand_title: 'Revoir la page d’entrée', lang_group: 'Langue',
+    tr_text: 'Conception, plans, rendus 3D, dossiers DP et plans techniques. Défilez : l’espace se construit avec vous.',
+    call_aria: 'Appeler le +33 7 81 99 84 91',
+    ph0: 'Défilez pour construire', ph1: 'Conception', ph2: 'Plans 2D', ph3: 'Rendus 3D', ph4: 'Dossiers', ph5: 'Plans techniques', ph6: 'Bâtiments et façades', ph7: 'Contact',
+    hero_k: '// Architecte d’intérieur · ARKO', hero_h1: 'Votre intérieur, <em>du plan au rendu 3D.</em>',
+    hero_lead: 'Je conçois l’aménagement de vos espaces, je dessine les plans, je réalise les rendus 3D et je prépare les dossiers de déclaration préalable.',
+    cta_contact: 'Me contacter', cta_discover: 'Découvrir',
+    s1_k: '01 — Conception', s1_h: 'Conception et aménagement intérieur', s1_p: 'Je pars de vos usages pour organiser l’espace.',
+    s1_l1: 'Organisation des espaces et circulations', s1_l2: 'Matériaux, couleurs et lumière', s1_l3: 'Mobilier et rangements',
+    s2_k: '02 — Plans 2D', s2_h: 'Le plan d’abord', s2_p: 'Des plans clairs, cotés, prêts pour les artisans.',
+    s2_l1: 'Plans d’aménagement et de sol', s2_l2: 'Coupes et plans de plafond', s2_l3: 'Développés de murs et élévations',
+    s3_k: '03 — Modélisation et rendus 3D', s3_h: 'Voir avant de construire', s3_p: 'Les volumes, la lumière et les matières, avant les travaux.',
+    s3_l1: 'Modélisation 3D de l’espace', s3_l2: 'Rendus photoréalistes', s3_l3: 'Maquettes pour décider sereinement',
+    s4_k: '04 — Dossiers administratifs', s4_h: 'Prêt à déposer', s4_p: 'Les pièces graphiques pour vos démarches en mairie.',
+    s4_l1: 'Déclaration préalable de travaux (DP)', s4_l2: 'Pièces graphiques du permis de construire', s4_l3: 'Plans de masse, coupes, façades, insertions',
+    s5_k: '05 — Plans techniques', s5_h: 'Eau, chauffage, électricité', s5_p: 'Les réseaux dessinés avec l’aménagement, pas après.',
+    s5_l1: 'Alimentation en eau et assainissement', s5_l2: 'Chauffage', s5_l3: 'Implantation électrique : prises, interrupteurs, éclairage',
+    s6_k: '06 — Bâtiments et façades', s6_h: 'De l’intérieur à l’enveloppe', s6_p: 'Pour les logements comme pour les bâtiments professionnels.',
+    s6_l1: 'Design intérieur et extérieur de bâtiments', s6_l2: 'Réaménagement de locaux et d’entrepôts', s6_l3: 'Façades, bardages, menuiseries',
+    c_k: '07 — Contact', c_h: 'Parlons de votre projet.', c_p: 'Appelez-moi, ou décrivez votre projet : le message part par SMS depuis votre téléphone.',
+    c_call: 'Appeler', c_copynum: 'Copier le numéro',
+    f_legend: 'Votre projet', t1: 'Aménagement intérieur', t2: 'Plans 2D', t3: 'Rendus 3D', t4: 'Dossier DP', t5: 'Plans techniques', t6: 'Autre',
+    f_area: 'Surface (facultatif)', f_area_ph: 'ex. 65 m²', f_city: 'Ville (facultatif)', f_city_ph: 'ex. Lille',
+    f_name: 'Votre nom', f_name_ph: 'Prénom et nom', f_msg: 'Message', f_msg_ph: 'Ce que vous souhaitez faire, vos délais…',
+    f_send: 'Envoyer par SMS', f_copy: 'Copier le message',
+    f_note: '« Envoyer par SMS » ouvre l’application SMS de votre téléphone avec le message prêt. Sur ordinateur, copiez le message.',
+    m_copied: 'Numéro copié.', m_copyfail: 'Copie impossible ici : sélectionnez le texte à la main.', m_choose: 'Choisissez un type de projet ou écrivez un message.',
+    m_sms: 'Votre application SMS s’ouvre avec le message. Rien ne s’ouvre ? Copiez le message et envoyez-le au numéro ci-contre.',
+    m_msgcopied: 'Message copié. Envoyez-le par SMS au +33 7 81 99 84 91.',
+    m_greet: 'Bonjour, je vous contacte depuis le site ARKO.', m_project: 'Projet', m_area: 'Surface', m_city: 'Ville', m_sep: ' : ',
+    foot: '© 2026 ARKO · Otmane Kaidah, architecte d’intérieur', foot_back: 'Revoir la page d’entrée',
+    hud_plan: 'PLAN · ÉCH. 1:50', hud_section: 'COUPE A-A', net_water: 'EAU', net_elec: 'ÉLECTRICITÉ', net_heat: 'CHAUFFAGE',
+  },
+  en: {
+    title: 'Interior architecture services · ARKO',
+    desc: 'ARKO, Otmane Kaidah, interior architect: interior design, 2D plans, 3D renderings, planning applications and technical drawings. Contact by phone.',
+    loader: '[ ARKO ] Assembling the 3D model', sub: '// Interior architect', brand_title: 'Back to the entrance page', lang_group: 'Language',
+    tr_text: 'Design, plans, 3D renderings, planning applications and technical drawings. Scroll: the space builds itself with you.',
+    call_aria: 'Call +33 7 81 99 84 91',
+    ph0: 'Scroll to build', ph1: 'Design', ph2: '2D plans', ph3: '3D renderings', ph4: 'Applications', ph5: 'Technical drawings', ph6: 'Buildings & façades', ph7: 'Contact',
+    hero_k: '// Interior architect · ARKO', hero_h1: 'Your interior, <em>from plan to 3D rendering.</em>',
+    hero_lead: 'I design the layout of your spaces, draw the plans, produce the 3D renderings and prepare planning applications.',
+    cta_contact: 'Contact me', cta_discover: 'Discover',
+    s1_k: '01 — Design', s1_h: 'Interior design and space planning', s1_p: 'I start from the way you live and work to organise the space.',
+    s1_l1: 'Space planning and circulation', s1_l2: 'Materials, colours and lighting', s1_l3: 'Furniture and storage',
+    s2_k: '02 — 2D plans', s2_h: 'The plan comes first', s2_p: 'Clear, dimensioned plans, ready for the builders.',
+    s2_l1: 'Layout and floor plans', s2_l2: 'Sections and ceiling plans', s2_l3: 'Wall elevations',
+    s3_k: '03 — 3D modelling and renderings', s3_h: 'See it before it’s built', s3_p: 'Volumes, light and materials, before any work starts.',
+    s3_l1: '3D model of the space', s3_l2: 'Photorealistic renderings', s3_l3: 'Models to decide with confidence',
+    s4_k: '04 — Planning applications', s4_h: 'Ready to submit', s4_p: 'The drawings for your applications to the town hall.',
+    s4_l1: 'Prior declaration of works (DP)', s4_l2: 'Building permit drawings', s4_l3: 'Site plans, sections, façades, visual insertions',
+    s5_k: '05 — Technical drawings', s5_h: 'Water, heating, electrical', s5_p: 'Services designed together with the layout, not after it.',
+    s5_l1: 'Water supply and drainage', s5_l2: 'Heating', s5_l3: 'Electrical layout: sockets, switches, lighting',
+    s6_k: '06 — Buildings and façades', s6_h: 'From interior to envelope', s6_p: 'For homes as well as commercial buildings.',
+    s6_l1: 'Interior and exterior design of buildings', s6_l2: 'Refurbishment of premises and warehouses', s6_l3: 'Façades, cladding, joinery',
+    c_k: '07 — Contact', c_h: 'Let’s talk about your project.', c_p: 'Call me, or describe your project: the message is sent by text from your phone.',
+    c_call: 'Call', c_copynum: 'Copy number',
+    f_legend: 'Your project', t1: 'Interior design', t2: '2D plans', t3: '3D renderings', t4: 'Planning application', t5: 'Technical drawings', t6: 'Other',
+    f_area: 'Area (optional)', f_area_ph: 'e.g. 65 m²', f_city: 'City (optional)', f_city_ph: 'e.g. Lille',
+    f_name: 'Your name', f_name_ph: 'First and last name', f_msg: 'Message', f_msg_ph: 'What you would like to do, your timing…',
+    f_send: 'Send by text', f_copy: 'Copy message',
+    f_note: '“Send by text” opens your phone’s messaging app with the message ready. On a computer, copy the message.',
+    m_copied: 'Number copied.', m_copyfail: 'Can’t copy here: select the text manually.', m_choose: 'Choose a project type or write a message.',
+    m_sms: 'Your messaging app is opening with the message. Nothing opened? Copy the message and send it to the number shown.',
+    m_msgcopied: 'Message copied. Send it by text to +33 7 81 99 84 91.',
+    m_greet: 'Hello, I’m contacting you from the ARKO website.', m_project: 'Project', m_area: 'Area', m_city: 'City', m_sep: ': ',
+    foot: '© 2026 ARKO · Otmane Kaidah, interior architect', foot_back: 'Back to the entrance page',
+    hud_plan: 'PLAN · SCALE 1:50', hud_section: 'SECTION A-A', net_water: 'WATER', net_elec: 'ELECTRICAL', net_heat: 'HEATING',
+  },
+};
+// FR / EN for every ARKO page. Each page defines window.ARKO_DICT = { fr: {...}, en: {...} } first.
+// Order: ?lang= in the URL, then the visitor's last choice, then French.
+(() => {
+  const KEY = 'arko-lang';
+  const D = window.ARKO_DICT;
+  const q = new URLSearchParams(location.search).get('lang');
+  let stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) { /* storage blocked: the URL keeps the choice */ }
+  let lang = q === 'fr' || q === 'en' ? q : stored === 'en' ? 'en' : 'fr';
+  const t = (k) => (D[lang] && D[lang][k] != null ? D[lang][k] : D.fr[k] != null ? D.fr[k] : k);
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const v = t(el.dataset.i18n);
+      if (el.classList.contains('scr')) el.dataset.text = v;
+      el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.title = t(el.dataset.i18nTitle); });
+    if (D.fr.title) document.title = t('title');
+    const meta = document.querySelector('meta[name=description]');
+    if (meta && D.fr.desc) meta.setAttribute('content', t('desc'));
+    document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    // carry the choice to the other page even where storage is blocked
+    document.querySelectorAll('a[data-keep-lang]').forEach((a) => {
+      const base = a.dataset.base || (a.dataset.base = a.getAttribute('href'));
+      a.setAttribute('href', base + (base.includes('?') ? '&' : '?') + 'lang=' + lang);
+    });
+    window.dispatchEvent(new CustomEvent('arko-lang', { detail: lang }));
+  }
+  function set(l) {
+    if (l !== 'fr' && l !== 'en') return;
+    lang = l;
+    try { localStorage.setItem(KEY, l); } catch (e) { /* ignore */ }
+    const u = new URL(location.href);
+    if (u.searchParams.has('lang')) { u.searchParams.set('lang', l); history.replaceState(null, '', u); }
+    apply();
+  }
+  window.ARKO_I18N = { get lang() { return lang; }, t, set, apply };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-lang]');
+    if (b) set(b.dataset.lang);
+  });
+  apply();
+})();
+
+
+// ---------- contact (plain script: works even without WebGL) ----------
+const PHONE = '+33781998491';
+const T = (k) => window.ARKO_I18N.t(k);
+const note = (id, key, err) => { const el = document.getElementById(id); el.textContent = T(key); el.classList.toggle('err', !!err); };
+async function copy(text, id, okKey) {
+  try { await navigator.clipboard.writeText(text); note(id, okKey); }
+  catch { note(id, 'm_copyfail', true); }
+}
+document.getElementById('copy-num').addEventListener('click', () => copy('+33 7 81 99 84 91', 'copy-note', 'm_copied'));
+const form = document.getElementById('brief');
+function message() {
+  const typeKey = form.querySelector('input[name=type]:checked')?.value || '';
+  const v = (id) => document.getElementById(id).value.trim();
+  const parts = [T('m_greet')];
+  if (typeKey) parts.push(T('m_project') + T('m_sep') + T(typeKey) + '.');
+  if (v('f-surface')) parts.push(T('m_area') + T('m_sep') + v('f-surface') + '.');
+  if (v('f-ville')) parts.push(T('m_city') + T('m_sep') + v('f-ville') + '.');
+  if (v('f-msg')) parts.push(v('f-msg'));
+  if (v('f-name')) parts.push('— ' + v('f-name'));
+  return { text: parts.join('\n'), ok: !!(typeKey || v('f-msg')) };
+}
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const m = message();
+  if (!m.ok) return note('form-note', 'm_choose', true);
+  location.href = `sms:${PHONE}?&body=${encodeURIComponent(m.text)}`;
+  note('form-note', 'm_sms');
+});
+document.getElementById('copy-msg').addEventListener('click', () => {
+  const m = message();
+  if (!m.ok) return note('form-note', 'm_choose', true);
+  copy(m.text, 'form-note', 'm_msgcopied');
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const T = (k) => window.ARKO_I18N.t(k);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loader = document.getElementById('loader');
+const canvas = document.getElementById('scene'), hud = document.getElementById('hud'), hg = hud.getContext('2d');
+const sat = (x) => Math.min(1, Math.max(0, x));
+const smooth = (a, b, x) => { const t = sat((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const bump = (s, c, w) => 1 - smooth(w * 0.45, w, Math.abs(s - c));
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (e) {
+  document.body.classList.add('no-gl'); loader.classList.add('done');
+  throw e;
+}
+const small = innerWidth < 700;
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.AgXToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = !small;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+const scene = new THREE.Scene();
+const BG = new THREE.Color(0x0e120f);
+scene.background = BG;
+scene.fog = new THREE.Fog(BG, 22, 64);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.25;
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+
+// ================= procedural textures (no image downloads) =================
+const rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const TSCALE = small ? 0.5 : 1;   // phones: half-resolution textures, built faster
+function tex(size, draw, { repeat = [1, 1], color = true } = {}) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  if (TSCALE !== 1) { c.width = c.height = size * TSCALE; c.getContext('2d').scale(TSCALE, TSCALE); }
+  const g = c.getContext('2d'); draw(g, size);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.anisotropy = ANISO;
+  if (color) t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const grain = (g, n, size, col, aMin, aMax, wMax = 2) => {
+  for (let i = 0; i < n * TSCALE; i++) {
+    g.fillStyle = `rgba(${col},${aMin + rnd() * (aMax - aMin)})`;
+    const w = 1 + rnd() * wMax; g.fillRect(rnd() * size, rnd() * size, w, w);
+  }
+};
+function woodGrain(g, x, y, w, h, base, vertical) {
+  g.fillStyle = base; g.fillRect(x, y, w, h);
+  const len = vertical ? h : w, across = vertical ? w : h;
+  for (let k = 0; k < across * 0.9; k++) {
+    const o = rnd() * across, a = 0.03 + rnd() * 0.08, dark = rnd() < 0.6;
+    g.strokeStyle = dark ? `rgba(60,36,18,${a})` : `rgba(255,236,200,${a * 0.7})`;
+    g.lineWidth = 0.6 + rnd() * 1.4; g.beginPath();
+    const amp = 1 + rnd() * 3, f = 0.004 + rnd() * 0.01, ph = rnd() * 6;
+    for (let t = 0; t <= len; t += 6) {
+      const off = o + Math.sin(t * f + ph) * amp;
+      vertical ? (t ? g.lineTo(x + off, y + t) : g.moveTo(x + off, y + t)) : (t ? g.lineTo(x + t, y + off) : g.moveTo(x + t, y + off));
+    }
+    g.stroke();
+  }
+}
+// oak parquet: 2 m x 2 m, planks 18 cm wide
+const PARQUET = (bumpMap) => tex(1024, (g, S) => {
+  const px = S / 2, pw = 0.18 * px;
+  g.fillStyle = bumpMap ? '#808080' : '#6b4a30'; g.fillRect(0, 0, S, S);
+  for (let r = 0; r * pw < S; r++) {
+    let x = -rnd() * px;
+    while (x < S) {
+      const L = (0.9 + rnd() * 0.8) * px;
+      if (bumpMap) { g.fillStyle = '#9a9a9a'; g.fillRect(x + 1, r * pw + 1, L - 2, pw - 2); }
+      else {
+        const l = 0.85 + rnd() * 0.3, base = `rgb(${Math.round(156 * l)},${Math.round(114 * l)},${Math.round(76 * l)})`;
+        woodGrain(g, x + 1, r * pw + 1, L - 2, pw - 2, base, false);
+      }
+      x += L;
+    }
+  }
+  if (!bumpMap) grain(g, 9000, S, '40,25,12', 0.02, 0.06);
+}, { repeat: [0.5, 0.5], color: !bumpMap });
+const plaster = (base, rgbDark, rgbLight) => tex(512, (g, S) => {
+  g.fillStyle = base; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 900; i++) {
+    const r = 6 + rnd() * 40; g.fillStyle = `rgba(${rnd() < 0.5 ? rgbDark : rgbLight},${0.015 + rnd() * 0.03})`;
+    g.beginPath(); g.arc(rnd() * S, rnd() * S, r, 0, 7); g.fill();
+  }
+  grain(g, 14000, S, rgbDark, 0.02, 0.07, 1.2);
+}, { repeat: [1, 1] });
+const fabric = (base, line) => tex(256, (g, S) => {
+  g.fillStyle = base; g.fillRect(0, 0, S, S);
+  for (let y = 0; y < S; y += 3) { g.fillStyle = `rgba(${line},${0.06 + rnd() * 0.06})`; g.fillRect(0, y, S, 1); }
+  for (let x = 0; x < S; x += 3) { g.fillStyle = `rgba(${line},${0.04 + rnd() * 0.05})`; g.fillRect(x, 0, 1, S); }
+  grain(g, 4000, S, '255,250,240', 0.03, 0.08, 1.5); grain(g, 4000, S, '0,0,0', 0.03, 0.08, 1.5);
+}, { repeat: [2, 2] });
+const oakTex = tex(512, (g, S) => woodGrain(g, 0, 0, S, S, '#b48a5e', false), { repeat: [1, 1] });
+const cladTex = tex(512, (g, S) => {
+  for (let x = 0; x < S; x += S / 4) woodGrain(g, x, 0, S / 4 - 2, S, `rgb(${92 + rnd() * 20},${64 + rnd() * 14},${42 + rnd() * 10})`, true);
+}, { repeat: [1, 1] });
+const marbleTex = tex(512, (g, S) => {
+  g.fillStyle = '#e8e4dc'; g.fillRect(0, 0, S, S);
+  for (let v = 0; v < 26; v++) {
+    g.strokeStyle = `rgba(110,104,96,${0.06 + rnd() * 0.18})`; g.lineWidth = 0.5 + rnd() * 2.2; g.beginPath();
+    let x = rnd() * S, y = 0; g.moveTo(x, y);
+    while (y < S) { x += (rnd() - 0.5) * 40; y += 10 + rnd() * 30; g.lineTo(x, y); }
+    g.stroke();
+  }
+  grain(g, 6000, S, '120,110,100', 0.02, 0.06, 1.2);
+});
+const rugTex = tex(512, (g, S) => {
+  g.fillStyle = '#5a4a3e'; g.fillRect(0, 0, S, S);
+  g.strokeStyle = 'rgba(200,168,103,.35)'; g.lineWidth = 6; g.strokeRect(26, 26, S - 52, S - 52);
+  g.lineWidth = 2; g.strokeRect(46, 46, S - 92, S - 92);
+  grain(g, 30000, S, '230,215,190', 0.03, 0.09, 1.6); grain(g, 20000, S, '20,12,8', 0.04, 0.1, 1.6);
+});
+const artTex = tex(512, (g, S) => {
+  g.fillStyle = '#e9e2d4'; g.fillRect(0, 0, S, S);
+  g.fillStyle = '#2f3b32'; g.beginPath(); g.arc(S * 0.38, S * 0.55, S * 0.26, 0, 7); g.fill();
+  g.fillStyle = '#c8a867'; g.fillRect(S * 0.52, S * 0.18, S * 0.26, S * 0.5);
+  g.fillStyle = '#a85e43'; g.beginPath(); g.arc(S * 0.7, S * 0.72, S * 0.1, 0, 7); g.fill();
+  grain(g, 8000, S, '60,50,40', 0.02, 0.05, 1.4);
+}, { repeat: [1, 1] });
+const deckTex = tex(512, (g, S) => {
+  for (let y = 0; y < S; y += S / 6) woodGrain(g, 0, y, S, S / 6 - 3, `rgb(${110 + rnd() * 18},${92 + rnd() * 12},${74 + rnd() * 10})`, false);
+}, { repeat: [3, 1] });
+
+// ================= materials =================
+const std = (o) => new THREE.MeshStandardMaterial(o);
+const M = {
+  parquet: std({ map: PARQUET(false), bumpMap: PARQUET(true), bumpScale: 0.6, roughness: 0.55, metalness: 0, envMapIntensity: 0.7 }),
+  plaster: std({ map: plaster('#d9d1c3', '120,105,90', '255,252,245'), roughness: 0.92, transparent: true }),
+  render: std({ map: plaster('#bdb6aa', '90,80,70', '240,235,225'), roughness: 0.95 }),
+  skirting: std({ color: 0xe9e3d8, roughness: 0.6 }),
+  fabric: std({ map: fabric('#8f7b6b', '50,38,30'), roughness: 0.95 }),
+  fabric2: std({ map: fabric('#b8ad9d', '70,60,50'), roughness: 0.95 }),
+  oak: std({ map: oakTex, roughness: 0.5 }),
+  marble: std({ map: marbleTex, roughness: 0.18, metalness: 0, envMapIntensity: 1.2 }),
+  cabinet: std({ color: 0x3c463e, roughness: 0.55 }),
+  metal: std({ color: 0x252423, roughness: 0.38, metalness: 0.85 }),
+  brass: std({ color: 0xb5945a, roughness: 0.28, metalness: 1 }),
+  rug: std({ map: rugTex, roughness: 1 }),
+  ceramic: std({ color: 0xcfc6b8, roughness: 0.4 }),
+  terracotta: std({ color: 0x9c5b40, roughness: 0.8 }),
+  leaf: std({ color: 0x3f5638, roughness: 0.7, flatShading: true }),
+  art: std({ map: artTex, roughness: 0.85 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xdfe7e2, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.16, envMapIntensity: 1.6, side: THREE.DoubleSide, depthWrite: false }),
+  clad: std({ map: cladTex, roughness: 0.7 }),
+  roof: std({ map: plaster('#4a4945', '20,20,20', '200,200,200'), roughness: 0.9 }),
+  deck: std({ map: deckTex, roughness: 0.8 }),
+  led: new THREE.MeshBasicMaterial({ color: 0xffdcaa, transparent: true, opacity: 0 }),
+  bulb: new THREE.MeshBasicMaterial({ color: 0xffe2b0 }),
+  books: [0x6f2f22, 0x2f3b32, 0xc8a867, 0xd8cfbf, 0x3e4a5a, 0x8a6a48, 0x7a3e2f].map((c) => std({ color: c, roughness: 0.8 })),
+};
+M.plaster.map.repeat.set(1, 1);
+const E = {   // glowing seams: strong while assembling and in plan, fading for the realistic renders
+  floor: new THREE.LineBasicMaterial({ color: 0xc8a867, transparent: true, opacity: 0.5 }),
+  wall: new THREE.LineBasicMaterial({ color: 0xc8a867, transparent: true, opacity: 0.6 }),
+  clad: new THREE.LineBasicMaterial({ color: 0xc8a867, transparent: true, opacity: 0.35 }),
+};
+
+// ================= light =================
+const hemi = new THREE.HemisphereLight(0xd9dccf, 0x1a1d18, 0.35);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffe4bf, 1.6);
+sun.position.set(9, 14, 8);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 50 });
+sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.025; sun.shadow.radius = 3;
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xa9b8b0, 0.35); fill.position.set(-12, 6, -8); scene.add(fill);
+const pendantL = new THREE.PointLight(0xffc98a, 0, 8, 2); pendantL.position.set(2.2, 1.85, -1.4); scene.add(pendantL);
+const floorL = new THREE.PointLight(0xffd29c, 0, 7, 2); floorL.position.set(-3.55, 1.55, 2.45); scene.add(floorL);
+const stripL = new THREE.PointLight(0xffe0b5, 0, 10, 2); stripL.position.set(0, 2.7, 0); scene.add(stripL);
+
+// ground + blueprint grid
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), std({ color: 0x121713, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.13; ground.receiveShadow = true; scene.add(ground);
+const grid = new THREE.GridHelper(80, 80, 0xc8a867, 0xc8a867);
+grid.material.transparent = true; grid.material.opacity = 0.07; grid.position.y = -0.12; scene.add(grid);
+
+// ================= pieces: where each part belongs, and where it floats before =================
+const pieces = [];
+const shadowAll = (o) => o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+function piece(group, obj, x, y, z, ry = 0, edge = group) {
+  shadowAll(obj);
+  if (E[edge] && obj.isMesh) obj.add(new THREE.LineSegments(new THREE.EdgesGeometry(obj.geometry, 25), E[edge]));
+  const tPos = new THREE.Vector3(x, y, z), tQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0));
+  const a = rnd() * Math.PI * 2, r = 7 + rnd() * 12;
+  const sPos = new THREE.Vector3(Math.cos(a) * r, 6.8 + rnd() * 8, Math.sin(a) * r);   // floats above every camera's line of sight
+  const sQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 6.28, rnd() * 6.28, rnd() * 6.28));
+  obj.position.copy(sPos); obj.quaternion.copy(sQ);
+  scene.add(obj);
+  const p = { m: obj, group, tPos, tQ, sPos, sQ, seed: rnd() * 100, delay: 0, num: pieces.length + 1 };
+  pieces.push(p);
+  return p;
+}
+const mesh = (geo, mat) => new THREE.Mesh(geo, mat);
+const box = (w, h, d, mat, base = true) => mesh(base ? new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0) : new THREE.BoxGeometry(w, h, d), mat);
+const rbox = (w, h, d, r, mat, seg = 3) => mesh(new RoundedBoxGeometry(w, h, d, seg, r).translate(0, h / 2, 0), mat);
+const cyl = (rt, rb, h, mat, seg = 24) => mesh(new THREE.CylinderGeometry(rt, rb, h, seg).translate(0, h / 2, 0), mat);
+const at = (o, x, y, z, ry = 0, rx = 0) => { o.position.set(x, y, z); o.rotation.set(rx, ry, 0); return o; };
+const groupOf = (...kids) => { const g = new THREE.Group(); kids.forEach((k) => g.add(k)); return g; };
+
+const W = 8, D = 6, H = 3, WT = 0.22;   // room width, depth, height, wall thickness (m)
+
+// --- floor: 1 m parquet slabs, UVs continuous across slabs ---
+for (let ix = 0; ix < W; ix++) for (let iz = 0; iz < D; iz++) {
+  const geo = new THREE.BoxGeometry(0.995, 0.12, 0.995);
+  const uv = geo.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + ix, uv.getY(i) - iz);
+  piece('floor', mesh(geo, M.parquet), -W / 2 + 0.5 + ix, -0.06, -D / 2 + 0.5 + iz);
+}
+
+// --- walls: plaster panels, skirting, window and door ---
+const wallPanel = (w, h) => box(w, h, WT, M.plaster);
+for (let ix = 0; ix < W; ix++) {
+  const x = -W / 2 + 0.5 + ix;
+  if (x > 1 && x < 3) {
+    piece('wall', wallPanel(1, 0.9), x, 0, -D / 2 - WT / 2);
+    const top = piece('wall', wallPanel(1, 0.45), x, 0, -D / 2 - WT / 2); top.tPos.y = 2.55;
+  } else piece('wall', wallPanel(1, H), x, 0, -D / 2 - WT / 2);
+}
+for (let iz = 0; iz < D; iz++) {
+  const z = -D / 2 + 0.5 + iz;
+  if (z > 0 && z < 1) { const l = piece('wall', wallPanel(1, 0.9), -W / 2 - WT / 2, 0, z, Math.PI / 2); l.tPos.y = 2.1; }
+  else piece('wall', wallPanel(1, H), -W / 2 - WT / 2, 0, z, Math.PI / 2);
+}
+for (let iz = 0; iz < 2; iz++) piece('wall', wallPanel(1, H), W / 2 + WT / 2, 0, -D / 2 + 0.5 + iz, Math.PI / 2);
+// skirting boards
+piece('wall', box(W, 0.08, 0.015, M.skirting), 0, 0, -D / 2 + 0.008, 0, 'none');
+piece('wall', box(D, 0.08, 0.015, M.skirting), -W / 2 + 0.008, 0, 0, Math.PI / 2, 'none');
+// window (back wall, 2 m x 1.65 m): dark aluminium frame, glass, oak sill
+{
+  const f = 0.05;
+  const win = groupOf(
+    at(box(2, f, 0.08, M.metal), 0, 0, 0), at(box(2, f, 0.08, M.metal), 0, 1.65 - f, 0),
+    at(box(f, 1.65, 0.08, M.metal), -1 + f / 2, 0, 0), at(box(f, 1.65, 0.08, M.metal), 1 - f / 2, 0, 0),
+    at(box(f * 0.8, 1.65, 0.07, M.metal), 0, 0, 0),
+    at(mesh(new THREE.PlaneGeometry(1.9, 1.55), M.glass), 0, 0.825, 0),
+    at(box(2.1, 0.035, 0.28, M.oak), 0, -0.035, 0.12),
+  );
+  const p = piece('wall', win, 2, 0.9, -D / 2 - WT / 2, 0, 'none');
+}
+// door (left wall): frame + oak leaf, slightly open
+{
+  const leaf = at(box(0.9, 2.08, 0.04, M.oak), 0.45, 0, 0); const pivot = groupOf(leaf); pivot.position.set(-0.45, 0, 0.06); pivot.rotation.y = -0.55;
+  const handle = at(cyl(0.012, 0.012, 0.14, M.brass, 8), 0.82, 1.02, 0.04, 0, Math.PI / 2); leaf.add(handle); handle.position.set(0.37, 1.02, 0.04);
+  const door = groupOf(
+    at(box(0.05, 2.1, WT + 0.04, M.skirting), -0.475, 0, 0), at(box(0.05, 2.1, WT + 0.04, M.skirting), 0.475, 0, 0),
+    at(box(1.0, 0.05, WT + 0.04, M.skirting), 0, 2.08, 0), pivot,
+  );
+  piece('wall', door, -W / 2 - WT / 2, 0, 0.5, Math.PI / 2, 'none');
+}
+// framed print on the left wall
+piece('wall', groupOf(at(box(0.96, 0.66, 0.03, M.metal), 0, 0, 0), at(mesh(new THREE.PlaneGeometry(0.88, 0.58), M.art), 0, 0.33, 0.016)), -W / 2 + 0.02, 1.2, -1.6, Math.PI / 2, 'none');
+
+// --- furniture ---
+const F = (obj, x, z, ry = 0, y = 0) => piece('furn', obj, x, y, z, ry, 'none');
+// sofa (faces the back wall)
+{
+  const legs = [-1.05, 1.05].flatMap((x) => [-0.38, 0.38].map((z) => at(cyl(0.018, 0.014, 0.08, M.metal, 10), x, 0, z)));
+  F(groupOf(
+    at(rbox(2.3, 0.2, 0.92, 0.04, M.fabric), 0, 0.08, 0),
+    ...[-0.75, 0, 0.75].map((x) => at(rbox(0.74, 0.16, 0.7, 0.06, M.fabric, 4), x, 0.27, -0.08)),
+    ...[-0.75, 0, 0.75].map((x) => at(rbox(0.74, 0.44, 0.2, 0.08, M.fabric, 4), x, 0.33, 0.33, 0, -0.14)),
+    at(rbox(0.16, 0.5, 0.92, 0.06, M.fabric), -1.07, 0.08, 0), at(rbox(0.16, 0.5, 0.92, 0.06, M.fabric), 1.07, 0.08, 0),
+    at(rbox(0.42, 0.36, 0.12, 0.05, M.fabric2, 4), -0.85, 0.42, 0.18, 0.2, -0.25),
+    ...legs,
+  ), -2.3, 1.75);
+}
+// round coffee table
+F(groupOf(at(cyl(0.46, 0.46, 0.035, M.oak, 48), 0, 0.36, 0), at(cyl(0.05, 0.05, 0.36, M.metal, 16), 0, 0, 0), at(cyl(0.26, 0.26, 0.015, M.metal, 32), 0, 0, 0),
+  at(cyl(0.07, 0.05, 0.16, M.ceramic, 20), 0.15, 0.395, -0.05), at(box(0.24, 0.03, 0.17, M.books[1]), -0.14, 0.395, 0.08, 0.3)), -2.3, 0.55);
+// rug
+F(mesh(new RoundedBoxGeometry(3.0, 0.012, 2.1, 2, 0.005).translate(0, 0.006, 0), M.rug), -2.3, 0.85);
+// floor lamp by the sofa
+F(groupOf(at(cyl(0.16, 0.16, 0.02, M.metal, 24), 0, 0, 0), at(cyl(0.012, 0.012, 1.45, M.metal, 8), 0, 0, 0),
+  at(mesh(new THREE.CylinderGeometry(0.14, 0.22, 0.3, 32, 1, true), std({ color: 0xe8ddc8, roughness: 0.9, side: THREE.DoubleSide, emissive: 0xffd49a, emissiveIntensity: 0 })), 0, 1.5, 0)), -3.55, 2.45);
+// shelving with books against the back wall
+{
+  const parts = [at(box(0.03, 2.1, 0.34, M.oak), -0.75, 0, 0), at(box(0.03, 2.1, 0.34, M.oak), 0.75, 0, 0)];
+  for (const y of [0.06, 0.6, 1.15, 1.7, 2.07]) parts.push(at(box(1.5, 0.03, 0.34, M.oak), 0, y, 0));
+  for (const y of [0.09, 0.63, 1.18]) {
+    let x = -0.68;
+    while (x < 0.5) {
+      const w = 0.025 + rnd() * 0.035, h = 0.18 + rnd() * 0.12;
+      parts.push(at(box(w, h, 0.22, M.books[(rnd() * M.books.length) | 0]), x + w / 2, y, -0.02, 0, 0));
+      x += w + 0.004;
+      if (rnd() < 0.08) x += 0.12;
+    }
+  }
+  parts.push(at(cyl(0.06, 0.08, 0.26, M.terracotta, 20), 0.5, 1.73, 0), at(mesh(new THREE.SphereGeometry(0.09, 20, 14), M.brass), -0.4, 1.82, 0));
+  F(groupOf(...parts), -2.3, -2.78);
+}
+// kitchen island with marble top, cabinet fronts and handles, plus two stools
+{
+  const fronts = [];
+  for (const x of [-0.82, -0.27, 0.27, 0.82]) {
+    fronts.push(at(box(0.52, 0.8, 0.012, M.cabinet), x, 0.04, 0.456));
+    fronts.push(at(box(0.3, 0.012, 0.02, M.brass), x, 0.76, 0.47));
+  }
+  F(groupOf(at(rbox(2.2, 0.86, 0.9, 0.01, M.cabinet, 2), 0, 0, 0), at(box(2.3, 0.04, 1.0, M.marble), 0, 0.86, 0), ...fronts), 2.1, 0.95);
+  for (const x of [1.55, 2.65]) {
+    const legs = [0, 1, 2, 3].map((i) => { const a = i * Math.PI / 2 + Math.PI / 4; return at(cyl(0.011, 0.011, 0.66, M.metal, 8), Math.cos(a) * 0.14, 0, Math.sin(a) * 0.14); });
+    F(groupOf(at(cyl(0.19, 0.18, 0.06, M.fabric2, 28), 0, 0.66, 0), at(mesh(new THREE.TorusGeometry(0.15, 0.008, 6, 28).rotateX(Math.PI / 2), M.metal), 0, 0.25, 0), ...legs), x, 1.75);
+  }
+}
+// dining table, four chairs, pendant
+{
+  const legs = [[-0.75, -0.38], [0.75, -0.38], [-0.75, 0.38], [0.75, 0.38]].map(([x, z]) => at(box(0.05, 0.72, 0.05, M.oak), x, 0, z));
+  F(groupOf(at(rbox(1.75, 0.04, 0.92, 0.012, M.oak, 2), 0, 0.72, 0), ...legs, at(cyl(0.12, 0.1, 0.12, M.ceramic, 24), 0.2, 0.76, 0.05)), 2.2, -1.4);
+  const chair = () => {
+    const l = [[-0.19, -0.18], [0.19, -0.18], [-0.19, 0.18], [0.19, 0.18]].map(([x, z]) => at(cyl(0.012, 0.012, 0.44, M.metal, 8), x, 0, z));
+    return groupOf(at(rbox(0.46, 0.05, 0.44, 0.02, M.fabric2, 2), 0, 0.44, 0), at(rbox(0.44, 0.34, 0.035, 0.015, M.oak, 2), 0, 0.52, 0.2, 0, 0.1), ...l,
+      at(cyl(0.012, 0.012, 0.42, M.metal, 8), -0.19, 0.44, 0.2), at(cyl(0.012, 0.012, 0.42, M.metal, 8), 0.19, 0.44, 0.2));
+  };
+  for (const [dx, dz, r] of [[-0.45, -0.72, Math.PI], [0.45, -0.72, Math.PI], [-0.45, 0.72, 0], [0.45, 0.72, 0]]) F(chair(), 2.2 + dx, -1.4 + dz, r);
+  const shadeGeo = new THREE.SphereGeometry(0.26, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2);
+  F(groupOf(at(cyl(0.004, 0.004, 1.0, M.metal, 6), 0, 0.26, 0), at(mesh(shadeGeo, std({ color: 0xb5945a, roughness: 0.3, metalness: 1, side: THREE.DoubleSide })), 0, 0, 0),
+    at(mesh(new THREE.SphereGeometry(0.05, 16, 10), M.bulb), 0, 0.02, 0)), 2.2, -1.4, 0, 1.65);
+}
+// plant
+{
+  const leaves = [];
+  for (let i = 0; i < 9; i++) {
+    const g = new THREE.IcosahedronGeometry(0.2 + rnd() * 0.12, 1);
+    const p = g.attributes.position;
+    for (let k = 0; k < p.count; k++) p.setXYZ(k, p.getX(k) * (0.9 + rnd() * 0.25), p.getY(k) * (0.9 + rnd() * 0.25), p.getZ(k) * (0.9 + rnd() * 0.25));
+    g.computeVertexNormals();
+    const a = rnd() * 6.28, r = 0.08 + rnd() * 0.2;
+    leaves.push(at(mesh(g, M.leaf), Math.cos(a) * r, 0.62 + rnd() * 0.7, Math.sin(a) * r));
+  }
+  F(groupOf(at(rbox(0.42, 0.46, 0.42, 0.06, M.terracotta), 0, 0, 0), at(cyl(0.015, 0.02, 0.6, M.oak, 6), 0, 0.4, 0), ...leaves), -3.45, -2.4);
+}
+
+// light lines above the room (on with the render stage)
+const leds = [];
+for (const z of [-1.8, 0, 1.8]) {
+  const l = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.025, 0.04), M.led);
+  l.position.set(0, 2.98, z); scene.add(l); leds.push(l);
+}
+
+// technical networks: glowing tubes that grow along their path
+const nets = [];
+function net(points, color, key) {
+  const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), false, 'catmullrom', 0.05);
+  const geo = new THREE.TubeGeometry(curve, 160, 0.035, 6, false);
+  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false });
+  const m = new THREE.Mesh(geo, mat); scene.add(m);
+  nets.push({ m, mat, count: geo.index.count, key, at: curve.getPoint(0.5) });
+}
+net([[-4, 0.25, -2.85], [0, 0.25, -2.85], [1.0, 0.25, -2.85], [1.0, 0.25, 0.6], [1.3, 0.85, 0.6]], 0x9fc3cf, 'net_water');
+net([[-3.85, 0.3, 2.6], [-3.85, 0.3, -0.2], [-3.85, 1.1, -0.2], [-3.85, 0.3, -0.2], [-3.85, 0.3, -2.7], [-3.85, 2.6, -2.7], [2.2, 2.6, -2.7], [2.2, 2.6, -1.4]], 0xd0714f, 'net_elec');
+net([[3.85, 0.18, -2.85], [3.85, 0.18, -1.0], [0.0, 0.18, -1.0], [-1.0, 0.18, 2.6]], 0xd8b46c, 'net_heat');
+
+// --- envelope: wood cladding, rendered back wall, glazed front with terrace, roof ---
+piece('clad', box(W + 0.9, 3.35, 0.12, M.render), 0, -0.1, -D / 2 - 0.36);
+for (let z = -D / 2 - 0.3; z <= D / 2 + 0.31; z += 0.2) piece('clad', box(0.09, 3.35, 0.15, M.clad), W / 2 + 0.42, -0.1, z);
+for (let x = -W / 2; x <= W / 2 + 0.01; x += 1) piece('front', box(0.06, 3.2, 0.1, M.metal), x, -0.1, D / 2 + 0.05, 0, 'none');
+piece('front', at(mesh(new THREE.PlaneGeometry(W, 3.0), M.glass), 0, 1.5, 0), 0, 0, D / 2 + 0.05, 0, 'none');
+piece('front', box(W + 0.6, 0.08, 2.2, M.deck), 0, -0.13, D / 2 + 1.25, 0, 'none');
+piece('roof', groupOf(at(box(W + 1.2, 0.26, D + 1.2, M.roof), 0, 0, 0), at(box(W + 1.26, 0.12, D + 1.26, M.metal), 0, 0.22, 0)), 0, 3.05, 0, 0, 'none');
+
+// assembly order: low and back pieces first
+for (const g of ['floor', 'wall', 'furn', 'clad', 'front', 'roof']) {
+  const list = pieces.filter((p) => p.group === g);
+  list.sort((a, b) => (a.tPos.y - b.tPos.y) * 2 + (a.tPos.z - b.tPos.z) * 0.3 + (a.tPos.x - b.tPos.x) * 0.15);
+  list.forEach((p, i) => { p.delay = list.length > 1 ? i / (list.length - 1) : 0; });
+}
+const floorLampShade = pieces.find((p) => p.group === 'furn' && p.tPos.x === -3.55).m.children[2].material;
+
+// ================= camera path, one key per section =================
+const K = [
+  { p: [17, 10.5, 19], t: [0, 2.0, 0], f: 40 },
+  { p: [12, 8.5, 13], t: [0, 0.8, 0], f: 38 },
+  { p: [0.01, 20, 0.9], t: [0, 0, 0], f: 33 },
+  { p: [7.2, 3.1, 8.0], t: [-0.4, 1.0, -0.8], f: 44 },
+  { p: [0, 1.6, 26], t: [0, 1.5, 0], f: 17 },
+  { p: [10.5, 9.5, 10.5], t: [0, 0.6, 0], f: 38 },
+  { p: [-13, 5.5, 15], t: [0, 1.4, 0], f: 40 },
+  { p: [15, 7.5, 15], t: [0, 1.4, 0], f: 40 },
+];
+const camP = new THREE.Vector3(), camT = new THREE.Vector3(), tA = new THREE.Vector3(), tB = new THREE.Vector3();
+function cameraAt(s, time, px, py) {
+  const i = Math.min(K.length - 2, Math.max(0, Math.floor(s))), f = smooth(0.35, 1, s - i);
+  const a = K[i], b = K[i + 1];
+  camP.fromArray(a.p).lerp(tA.fromArray(b.p), f);
+  camT.fromArray(a.t).lerp(tB.fromArray(b.t), f);
+  const fov = a.f + (b.f - a.f) * f;
+  const orbit = reduce ? 0 : (1 - smooth(0, 0.7, s)) * Math.sin(time * 0.07) * 0.35 + smooth(6.3, 7, s) * time * 0.06;
+  if (orbit) { const c = Math.cos(orbit), sn = Math.sin(orbit); const x = camP.x, z = camP.z; camP.x = x * c - z * sn; camP.z = x * sn + z * c; }
+  const par = reduce ? 0 : 0.6 * (1 - bump(s, 2, 0.8)) * (1 - bump(s, 4, 0.8));
+  camP.x += px * par * 1.6; camP.y += -py * par;
+  if (camera.aspect < 1) camP.sub(camT).multiplyScalar(1 + (1 - camera.aspect) * 1.15).add(camT);
+  camera.position.copy(camP); camera.lookAt(camT);
+  if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
+}
+
+// ================= scroll -> stage s =================
+const secs = [...document.querySelectorAll('main .sec')];
+let sTarget = 0, sNow = 0;
+function readScroll() {
+  const y = scrollY + innerHeight * 0.5;
+  const tops = secs.map((el) => el.getBoundingClientRect().top + scrollY);
+  let s = 0;
+  for (let i = 0; i < secs.length; i++) {
+    const top = tops[i], next = i + 1 < secs.length ? tops[i + 1] : top + secs[i].offsetHeight * 0.5;
+    if (y >= top) s = i + Math.min(1, (y - top) / Math.max(1, next - top));
+  }
+  sTarget = Math.min(secs.length - 1, s);
+}
+addEventListener('scroll', readScroll, { passive: true });
+
+const phNum = document.getElementById('ph-num'), phName = document.getElementById('ph-name'), phBar = document.getElementById('ph-bar');
+let lastPhase = -1;
+const GLYPHS = '/\\|=+-_#<>[]01';
+function scramble(el) {
+  if (reduce) return;
+  const final = el.dataset.text || (el.dataset.text = el.textContent);
+  let frame = 0; const total = 18;
+  const tick = () => {
+    frame++;
+    el.textContent = [...final].map((ch, i) => (ch === ' ' || i < (frame / total) * final.length) ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join('');
+    if (frame < total) requestAnimationFrame(tick); else el.textContent = el.dataset.text;
+  };
+  tick();
+}
+const io = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) e.target.querySelectorAll('.scr').forEach(scramble); }), { threshold: 0.35 });
+secs.forEach((s) => io.observe(s));
+addEventListener('arko-lang', () => { lastPhase = -1; });
+
+let px = 0, py = 0, pxS = 0, pyS = 0;
+addEventListener('pointermove', (e) => { px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; });
+
+// ================= HUD =================
+let dpr = 1;
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  if (w < 640) camera.setViewOffset(w, h, 0, Math.round(h * 0.2), w, h); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  hud.width = Math.round(w * dpr); hud.height = Math.round(h * dpr);
+  readScroll();
+}
+addEventListener('resize', resize);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const proj = (v) => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight, p.z]; };
+const gold = (a) => `rgba(200,168,103,${a})`;
+function label(x, y, text, a, align = 'center') {
+  hg.font = '400 11px "JetBrains Mono", monospace';
+  const w = hg.measureText(text).width + 10, x0 = align === 'center' ? x - w / 2 : x;
+  hg.fillStyle = `rgba(14,18,15,${0.85 * a})`; hg.fillRect(x0, y - 9, w, 18);
+  hg.fillStyle = gold(a); hg.textAlign = 'left'; hg.textBaseline = 'middle'; hg.fillText(text, x0 + 5, y + 0.5);
+}
+function dim(a3, b3, text, a) {
+  const A = proj(a3), B = proj(b3);
+  if (A[2] > 1 || B[2] > 1) return;
+  hg.strokeStyle = gold(0.8 * a); hg.lineWidth = 1;
+  hg.beginPath(); hg.moveTo(A[0], A[1]); hg.lineTo(B[0], B[1]); hg.stroke();
+  const nx = -(B[1] - A[1]), ny = B[0] - A[0], L = Math.hypot(nx, ny) || 1;
+  for (const P of [A, B]) { hg.beginPath(); hg.moveTo(P[0] - nx / L * 6, P[1] - ny / L * 6); hg.lineTo(P[0] + nx / L * 6, P[1] + ny / L * 6); hg.stroke(); }
+  label((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, text, a);
+}
+const hudNodes = pieces.filter((p) => p.group === 'wall').filter((_, i) => i % 3 === 1).slice(0, 6);
+function drawHud(s) {
+  hg.setTransform(dpr, 0, 0, dpr, 0, 0);
+  hg.clearRect(0, 0, innerWidth, innerHeight);
+  const aN = 1 - smooth(0.25, 0.85, s);
+  if (aN > 0.01) {
+    const pts = hudNodes.map((p) => [proj(p.m.position), p.num]).filter(([P]) => P[2] < 1);
+    hg.strokeStyle = gold(0.55 * aN); hg.lineWidth = 1; hg.beginPath();
+    pts.forEach(([P], i) => (i ? hg.lineTo(P[0], P[1]) : hg.moveTo(P[0], P[1]))); hg.stroke();
+    for (const [P, n] of pts) {
+      hg.strokeStyle = gold(0.9 * aN); hg.beginPath();
+      hg.moveTo(P[0] - 4, P[1]); hg.lineTo(P[0] + 4, P[1]); hg.moveTo(P[0], P[1] - 4); hg.lineTo(P[0], P[1] + 4); hg.stroke();
+      hg.font = '400 11px "JetBrains Mono", monospace'; hg.fillStyle = `rgba(243,238,230,${0.9 * aN})`; hg.textAlign = 'left'; hg.textBaseline = 'bottom';
+      hg.fillText(String(n).padStart(2, '0'), P[0] + 6, P[1] - 4);
+    }
+  }
+  const aP = bump(s, 2.1, 0.55);
+  if (aP > 0.01) {
+    dim(V(-4.2, 0, 3.7), V(4.2, 0, 3.7), '840', aP);
+    dim(V(4.9, 0, -3.2), V(4.9, 0, 3.0), '620', aP);
+    const c = proj(V(-4.6, 0, -3.6)); label(c[0], c[1], T('hud_plan'), aP, 'left');
+  }
+  const aE = bump(s, 4.1, 0.55);
+  if (aE > 0.01) {
+    dim(V(-4.9, 0, 3.2), V(-4.9, 3.0, 3.2), '300', aE);
+    dim(V(-4.2, -0.5, 3.2), V(4.2, -0.5, 3.2), '840', aE);
+    const c = proj(V(-4.2, 3.6, 3.2)); label(c[0], c[1], T('hud_section'), aE, 'left');
+  }
+  const aT = bump(s, 5.3, 0.7);
+  if (aT > 0.01) for (const n of nets) { const P = proj(n.at); if (P[2] < 1) label(P[0], P[1] - 16, T(n.key), aT); }
+}
+
+// ================= per-frame state =================
+const clock = new THREE.Clock();
+function update(s, time) {
+  const floorP = sat((s - 0.02) / 0.85);
+  const wallP = sat((s - 0.3) / 0.9);
+  const low = smooth(1.35, 1.95, s) - smooth(2.2, 2.9, s);          // walls cut low for the plan view
+  const furnP = sat((s - 2.25) / 0.8);
+  const real = smooth(2.55, 3.2, s);                                  // realistic lighting from the render stage on
+  const ghost = smooth(4.35, 4.85, s) * (1 - smooth(5.45, 5.95, s));
+  const netP = smooth(4.4, 5.05, s), netVis = smooth(4.3, 4.6, s) * (1 - smooth(5.6, 6.1, s));
+  const cladP = sat((s - 5.35) / 0.75), frontP = sat((s - 5.75) / 0.6), roofP = sat((s - 6.05) / 0.5);
+  const GP = { floor: floorP, wall: wallP, furn: furnP, clad: cladP, front: frontP, roof: roofP };
+  for (const p of pieces) {
+    const k = sat(GP[p.group] * 1.6 - p.delay * 0.6);
+    const e = 1 - Math.pow(1 - k, 3);
+    const bob = reduce ? 0 : Math.sin(time * 0.5 + p.seed) * 0.35 * (1 - e);
+    p.m.position.set(p.sPos.x, p.sPos.y + bob, p.sPos.z).lerp(p.tPos, e);
+    p.m.quaternion.copy(p.sQ).slerp(p.tQ, e);
+    if (!reduce && e < 1) p.m.rotateY(time * 0.05 * (1 - e));
+    if (p.group === 'wall') p.m.scale.y = 1 - 0.85 * low;
+    p.m.visible = e > 0.999 || p.m.position.distanceTo(camera.position) > 3.5;
+  }
+  M.plaster.opacity = 1 - 0.85 * ghost;
+  M.plaster.depthWrite = ghost < 0.5;
+  E.wall.opacity = (0.6 + 0.3 * low) * (1 - 0.92 * real) + 0.55 * ghost;
+  E.floor.opacity = (0.45 + 0.4 * low) * (1 - 0.95 * real);
+  E.clad.opacity = 0.35 * (1 - real);
+  M.led.opacity = real * (1 - roofP) * 0.9;
+  floorLampShade.emissiveIntensity = real * 0.9;
+  pendantL.intensity = real * 6; floorL.intensity = real * 3.5; stripL.intensity = real * 4 * (1 - roofP);
+  sun.intensity = 1.4 + 1.0 * real;
+  hemi.intensity = 0.4 - 0.12 * real;
+  scene.environmentIntensity = 0.22 + 0.33 * real;
+  for (const n of nets) { n.mat.opacity = netVis; n.m.geometry.setDrawRange(0, Math.floor(n.count * netP / 3) * 3); n.m.visible = netVis > 0.01; }
+  grid.material.opacity = 0.05 + 0.08 * bump(s, 2, 0.9);
+}
+
+let started = false;
+function frame() {
+  const time = clock.getElapsedTime();
+  sNow += (sTarget - sNow) * (reduce ? 1 : 0.075);
+  pxS += (px - pxS) * 0.05; pyS += (py - pyS) * 0.05;
+  cameraAt(sNow, time, pxS, pyS);
+  update(sNow, time);
+  renderer.render(scene, camera);
+  drawHud(sNow);
+  const ph = Math.min(secs.length - 1, Math.floor(sNow + 0.02));
+  if (ph !== lastPhase) { lastPhase = ph; phNum.textContent = String(ph).padStart(2, '0'); phName.textContent = T(secs[ph]?.dataset.phase || 'ph0'); }
+  phBar.style.transform = `scaleX(${sNow / (secs.length - 1)})`;
+  document.body.classList.toggle('at-end', sNow > secs.length - 1.6);
+  if (!started) { started = true; loader.classList.add('done'); }
+  requestAnimationFrame(frame);
+}
+resize();
+document.fonts.ready.then(() => requestAnimationFrame(frame));
+</script>
+</body>
+</html>
